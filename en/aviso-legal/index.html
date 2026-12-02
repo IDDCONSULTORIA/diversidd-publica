@@ -4634,6 +4634,12 @@ html{scroll-padding-top:calc(var(--head-h,72px) + 56px)}
 .page-sidebar .brand-lockup{margin-left:auto;margin-right:auto}
 .page-sidebar .brand-lockup .dvd-logo-box,.sidebar .brand .dvd-logo-box{width:140px;min-width:140px;max-width:140px}
 .sidebar .dvd-logo,.page-sidebar .dvd-logo{background:none;border:0;padding:0}
+/* 02-12-2026: «Qué es Diversidd» con tres párrafos: ancho de lectura cómodo */
+#que-es .method-intro p:not(.overline){max-width:780px}
+/* 02-12-2026: logos que vienen en un recuadro de color (Terrassa, IMSST, Policía): la tarjeta es de ese color y el logo
+   la llena de alto, así todas las tarjetas se ven iguales sin recolorear ninguna marca */
+.dvd-logo-tile.is-badge{padding:8px 10px}
+.dvd-logo-tile.is-badge img{height:100%;width:auto;max-width:100%;object-fit:contain}
 </style><script data-dvd-publicable="">(function(){
 /* Navegación de la versión publicable: direcciones reales por idioma (/, /ca/, /en/) en lugar de la carcasa de la demo */
 var L=document.documentElement.lang||'es';
@@ -5402,7 +5408,7 @@ const MORE=[
 function logoSizes(track){
  const small=matchMedia('(max-width:700px)').matches;
  const W=small?112:160,H=small?46:62,AREA=small?3400:6800;
- track.querySelectorAll('img').forEach(im=>{
+ track.querySelectorAll('.dvd-logo-tile:not(.is-badge) img').forEach(im=>{
   const fit=()=>{const r=(im.naturalWidth||3)/(im.naturalHeight||1);let h=Math.sqrt(AREA/r);h=Math.min(h,H,W/r);im.style.height=Math.round(h)+'px';im.style.width=Math.round(h*r)+'px';};
   if(im.complete&&im.naturalWidth)fit();else im.addEventListener('load',fit,{once:true});
  });
@@ -5451,7 +5457,9 @@ function homeMore(){
  const a=sec('que-es','','dvd-more-que');
  a.innerHTML=`<div class="method-intro"><p class="overline">${t('Qué es Diversidd','Què és Diversidd','About Diversidd')}</p>
   <h2 id="que-es-title">${t('La diversidad ya está.<br>La inclusión se diseña.','La diversitat ja hi és.<br>La inclusió es dissenya.','Diversity is already here.<br>Inclusion is designed.')}</h2>
-  <p>${t('Diversidd es el área de diversidad e inclusión de IDD Consultoría. Sirve para que empresas, administraciones y entidades conviertan una realidad diversa en decisiones, relaciones y sistemas donde más personas puedan participar, aportar y avanzar.','Diversidd és l’àrea de diversitat i inclusió d’IDD Consultoría. Serveix perquè empreses, administracions i entitats converteixin una realitat diversa en decisions, relacions i sistemes on més persones puguin participar, aportar i avançar.','Diversidd is the diversity and inclusion area of IDD Consultoría. It helps companies, public administrations and organisations turn a diverse reality into decisions, relationships and systems in which more people can participate, contribute and progress.')}</p></div>
+  <p>${t('Diversidd es el área de diversidad e inclusión de IDD Consultoría. Acompaña a empresas, entidades financieras, administraciones públicas y servicios esenciales en todo lo que tiene que ver con la igualdad, la inclusión y la prevención, con un equipo de especialistas propios que se activa según lo que necesita cada organización.','Diversidd és l’àrea de diversitat i inclusió d’IDD Consultoría. Acompanya empreses, entitats financeres, administracions públiques i serveis essencials en tot el que té a veure amb la igualtat, la inclusió i la prevenció, amb un equip d’especialistes propis que s’activa segons el que necessita cada organització.','Diversidd is the diversity and inclusion area of IDD Consultoría. It supports companies, financial institutions, public administrations and essential services in everything to do with equality, inclusion and prevention, with its own team of specialists brought together around what each organisation needs.')}</p>
+  <p>${t('Parte de una idea sencilla: la diversidad ya está en cada organización; lo que hay que diseñar es la inclusión. No se trata de que todas las personas encajen, sino de que la organización deje de exigir una única forma de estar, comunicar, liderar, aprender o participar.','Parteix d’una idea senzilla: la diversitat ja hi és a cada organització; el que cal dissenyar és la inclusió. No es tracta que totes les persones encaixin, sinó que l’organització deixi d’exigir una única manera d’estar, comunicar, liderar, aprendre o participar.','It starts from a simple idea: diversity is already present in every organisation; what needs designing is inclusion. It is not about making everyone fit in, but about the organisation no longer demanding a single way of being, communicating, leading, learning or participating.')}</p>
+  <p>${t('Sirve para pasar del «tenemos que hacer algo» al «sabemos qué hacer»: entender qué está pasando, decidir por dónde empezar y que el cambio llegue a la cultura, a los procesos y a las decisiones del día a día, en ocho áreas, del liderazgo inclusivo a la prevención del acoso.','Serveix per passar del «hem de fer alguna cosa» al «sabem què fer»: entendre què està passant, decidir per on començar i que el canvi arribi a la cultura, als processos i a les decisions del dia a dia, en vuit àrees, del lideratge inclusiu a la prevenció de l’assetjament.','It helps you move from “we need to do something” to “we know what to do”: understanding what is happening, deciding where to start and making the change reach culture, processes and everyday decisions, across eight areas, from inclusive leadership to harassment prevention.')}</p></div>
   <div class="dvd-que-clients"></div>`;
  // Clientes: los logos de «Experiencia» pasan aquí, en una cinta que se desliza sola (como en la web de IDD)
  const exp=document.getElementById('experiencia');
@@ -5462,7 +5470,7 @@ function homeMore(){
    <div class="dvd-logos" role="region" aria-label="${t('Organizaciones con las que hemos trabajado','Organitzacions amb les quals hem treballat','Organisations we have worked with')}" tabindex="0"><ul class="dvd-logos-track"></ul></div>`;
   const track=box.querySelector('.dvd-logos-track');
   const tiles=lis.map(li=>{const img=li.querySelector('img'),name=(li.querySelector('strong')||{}).textContent||'';if(!img)return null;
-   const tile=el('li','dvd-logo-tile');const im=new Image();im.alt=name.trim();im.decoding='async';im.src=img.src;tile.append(im);return tile;}).filter(Boolean);
+   const tile=el('li','dvd-logo-tile');const im=new Image();im.alt=name.trim();im.decoding='async';im.src=img.src;if(img.dataset.bg){tile.classList.add('is-badge');tile.style.background=img.dataset.bg;tile.style.borderColor=img.dataset.bg;}tile.append(im);return tile;}).filter(Boolean);
   tiles.forEach(x=>track.append(x));
   tiles.forEach(x=>{const c=x.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelector('img').alt='';track.append(c);});
   box.querySelector('.dvd-logos').style.setProperty('--dvd-logos-s',Math.max(28,tiles.length*4)+'s');
