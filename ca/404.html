@@ -4422,6 +4422,7 @@ main>section,main>.view,main .view,#inicio,#experiencia,#servicios,#areas,#como,
 .dvd-pill.dvd-pill-pack:hover{box-shadow:6px 7px 0 #ffd60a}
 .dvd-pill{display:flex;flex-direction:column;height:100%;padding:14px 14px 16px;border-radius:20px;background:#fff;border:1.5px solid var(--dvd-ink,#191d52);box-shadow:4px 4px 0 var(--pill);transition:transform .2s ease,box-shadow .2s ease}
 .dvd-pill:hover{transform:translateY(-3px);box-shadow:6px 7px 0 var(--pill)}
+#pildoras .dvd-pill:not(.dvd-pill-pack){cursor:pointer} /* 02-12-2026: toda la tarjeta abre la ficha */
 .dvd-pill-art{position:relative;aspect-ratio:16/10;border-radius:14px;background:var(--pill);overflow:hidden;margin-bottom:12px}
 .dvd-pill-art .native-actor{position:absolute;left:28%;top:7%;width:44%;height:auto;aspect-ratio:900/798;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
 .dvd-pill-art svg,.dvd-pill-dialog-art svg{width:100%;height:100%;overflow:visible}
@@ -5552,6 +5553,9 @@ function cartUI(){
   const b=e.target.closest('[data-pill-buy]');if(b){e.preventDefault();e.stopPropagation();addPill(b.dataset.pillBuy,true);return;}
   const nb=e.target.closest('[data-pill-now]');if(nb){e.preventDefault();e.stopPropagation();const l=[{id:nb.dataset.pillNow,qty:1}];if(shopifyCheckout(l))shopifyPay(nb,l);else addPill(nb.dataset.pillNow,true);return;}
   const d=e.target.closest('[data-pill-detail]');if(d){e.preventDefault();e.stopPropagation();openPill(d.dataset.pillDetail);return;}
+  // 02-12-2026: toda la tarjeta abre la ficha (salvo sus botones); con teclado sigue estando «Ver ficha»
+  const card=e.target.closest('#pildoras .dvd-pill:not(.dvd-pill-pack)');
+  if(card&&!e.target.closest('a,button,input,select,textarea')&&!String(getSelection()||'').trim()){const l=card.querySelector('[data-pill-detail]');if(l){e.preventDefault();openPill(l.dataset.pillDetail);return;}}
   if(e.target.closest('[data-pill-all]')){e.preventDefault();e.stopPropagation();const c=cartItems();PILLS.forEach(p=>{if(!c.some(x=>x.id===p.id))c.push({id:p.id,qty:1});});save();renderCart();openCart();return;}
   const m=e.target.closest('[data-cart-minus],[data-cart-plus],[data-cart-del]');
   if(m){e.stopPropagation();const id=m.dataset.cartMinus||m.dataset.cartPlus||m.dataset.cartDel;const c=cartItems();const it=c.find(x=>x.id===id);if(it){if(m.dataset.cartPlus)it.qty++;else if(m.dataset.cartMinus)it.qty--;else it.qty=0;}cartItems();save();const k=m.dataset.cartPlus?'cart-plus':m.dataset.cartMinus?'cart-minus':'';renderCart();const q=cartItems().find(x=>x.id===id);const f=(k&&q&&dlg.querySelector(`[data-${k}="${id}"]`))||dlg.querySelector('#dvd-cart-title');if(f){if(f.id)f.tabIndex=-1;f.focus();}cartSay(q?t(`${q.qty} unidades · total ${eur(cartTotal())}`,`${q.qty} unitats · total ${eur(cartTotal())}`,`${q.qty} items · total ${eur(cartTotal())}`):t(`Eliminada. Total ${eur(cartTotal())}`,`Eliminada. Total ${eur(cartTotal())}`,`Removed. Total ${eur(cartTotal())}`));return;}
