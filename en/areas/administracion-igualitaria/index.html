@@ -4574,6 +4574,38 @@ html{scroll-padding-top:calc(var(--head-h,72px) + 56px)}
 @media (min-width:761px){
  #inicio .welcome{min-height:calc(100svh - var(--topbar,62px))!important} /* !important: otra regla de la base la fuerza a 0 */
 }
+
+/* ================= QUÉ ES DIVERSIDD + CLIENTES (02-12-2026) =================
+   Primer apartado tras la portada: un párrafo y los logos de clientes en una cinta
+   que se desliza sola (como en la web de IDD); se para al pasar el ratón o con el foco, y queda quieta
+   con «movimiento reducido». Tarjetas iguales; el tamaño de cada logo lo ajusta logoSizes() en guias.js. */
+.dvd-que-clients{margin:8px 0 30px}
+.dvd-que-clients-title{font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+.dvd-logos{overflow:hidden;padding:4px 0;outline-offset:4px;
+ -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%)}
+.dvd-logos-track{display:flex;gap:14px;width:max-content;margin:0;padding:0;list-style:none;animation:dvd-logos var(--dvd-logos-s,32s) linear infinite}
+.dvd-logos:hover .dvd-logos-track,.dvd-logos:focus-within .dvd-logos-track,.dvd-logos:focus .dvd-logos-track{animation-play-state:paused}
+.dvd-logo{flex:0 0 auto;width:200px;height:96px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;
+ background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 18px}
+.dvd-logo img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+@keyframes dvd-logos{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 7px))}}
+@media (max-width:700px){
+ .dvd-logos-track{gap:10px;animation-name:dvd-logos-sm}
+ .dvd-logo{width:140px;height:72px;padding:10px 12px;border-radius:12px}
+}
+@keyframes dvd-logos-sm{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 5px))}}
+@media (prefers-reduced-motion:reduce){
+ .dvd-logos{overflow:visible;-webkit-mask-image:none;mask-image:none}
+ .dvd-logos-track{animation:none;flex-wrap:wrap;width:auto}
+ .dvd-logos-track>[aria-hidden="true"]{display:none}
+}
+/* 02-12-2026: tarjetas de tazas pulsables enteras (como las fichas del catálogo) */
+.cups-product-grid article.dvd-cup-card{cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
+.cups-product-grid article.dvd-cup-card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(22,23,41,.12)}
+@media (prefers-reduced-motion:reduce){.cups-product-grid article.dvd-cup-card,.cups-product-grid article.dvd-cup-card:hover{transition:none;transform:none}}
+/* 02-12-2026: Equi (Igualdad y equidad) es más estrecho que la pareja de Duo: en el grupo de la portada va entre el del
+   monopatín y el hexágono verde, sin taparse con nadie */
+.native-field .actor-igualdad{--x:33%;--y:69%;--w:40%}
 </style><script data-dvd-publicable="">(function(){
 /* Navegación de la versión publicable: direcciones reales por idioma (/, /ca/, /en/) en lugar de la carcasa de la demo */
 var L=document.documentElement.lang||'es';
@@ -5073,10 +5105,11 @@ const AREAS={
   h:['Soy Lumi, de Sesgos inconscientes. Llevo el sol en la mano para iluminar lo que damos por hecho sin darnos cuenta.',
      'Sóc Lumi, de Biaixos inconscients. Porto el sol a la mà per il·luminar el que donem per fet sense adonar-nos-en.',
      "I'm Lumi, from Unconscious bias. I hold the sun to shed light on what we take for granted without noticing."]},
- igualdad:{nick:'Duo',n:['Igualdad y equidad','Igualtat i equitat','Equality and equity'],slug:'igualdad-equidad',tint:'#f5d7ca',dot:'#ff4422',
-  h:['Somos Duo, de Igualdad y equidad. Vamos de dos en dos porque esto solo funciona si se avanza a la vez.',
-     'Som Duo, d’Igualtat i equitat. Anem de dos en dos perquè això només funciona si s’avança alhora.',
-     "We're Duo, from Equality and equity. We go in pairs because this only works if everyone moves forward together."]},
+ igualdad:{nick:'Equi',n:['Igualdad y equidad','Igualtat i equitat','Equality and equity'],slug:'igualdad-equidad',tint:'#f5d7ca',dot:'#ff4422',
+  // 02-12-2026 (Mireia): antes Duo (dos personajes de otras áreas juntos); ahora Equi, el triángulo
+  h:['Soy Equi, de Igualdad y equidad. Tres lados iguales: así entiendo la igualdad.',
+     'Sóc Equi, d’Igualtat i equitat. Tres costats iguals: així entenc la igualtat.',
+     "I'm Equi, from Equality and equity. Three equal sides: that's how I see equality."]},
  discapacidad:{nick:'Zip',n:['Discapacidad e inclusión','Discapacitat i inclusió','Disability and inclusion'],slug:'discapacidad-inclusion',tint:'#d4eae5',dot:'#5ee0c0',
   h:['Soy Zip, de Discapacidad e inclusión. Voy en monopatín: mi tema es quitar obstáculos para que todo el mundo llegue.',
      'Sóc Zip, de Discapacitat i inclusió. Vaig en monopatí: el meu tema és treure obstacles perquè tothom hi arribi.',
@@ -5340,26 +5373,74 @@ const MORE=[
  {id:'preguntas',href:'/preguntas-frecuentes/',menu:'Preguntas frecuentes',title:['Preguntas frecuentes','Preguntes freqüents','FAQ']},
  {id:'contacta',href:'/contacto/',menu:'Contacto',title:['Contacto','Contacte','Contact']}
 ];
+/* Logos de clientes (02-12-2026): todas las tarjetas iguales y cada logo con el mismo peso visual. Se calcula
+   la altura para que todos ocupen más o menos la misma superficie (un logo cuadrado no se ve enorme ni uno
+   alargado diminuto), sin pasarse del hueco de la tarjeta. */
+function logoSizes(track){
+ const small=matchMedia('(max-width:700px)').matches;
+ const W=small?112:160,H=small?46:62,AREA=small?3400:6800;
+ track.querySelectorAll('img').forEach(im=>{
+  const fit=()=>{const r=(im.naturalWidth||3)/(im.naturalHeight||1);let h=Math.sqrt(AREA/r);h=Math.min(h,H,W/r);im.style.height=Math.round(h)+'px';im.style.width=Math.round(h*r)+'px';};
+  if(im.complete&&im.naturalWidth)fit();else im.addEventListener('load',fit,{once:true});
+ });
+}
+/* Menú (02-12-2026): «Qué es Diversidd» justo después de Inicio, sin «Experiencia» (el apartado ya no existe)
+   y «Catálogo» donde estaba, después de «Cómo trabajamos». En la portada y en el resto de páginas. */
+function menuOrder(){
+ const home=document.querySelector('.primary-nav');
+ if(home){
+  home.querySelectorAll('[data-scroll-target="experiencia"]').forEach(x=>x.remove());
+  const ini=home.querySelector('[data-scroll-target="inicio"]');
+  const que=home.querySelector('[data-scroll-target="que-es"]')||[...home.querySelectorAll('a.nav-item')].find(x=>{try{return /\/diversidd\/?$/.test(new URL(x.getAttribute('href')||'',document.baseURI).pathname)}catch(e){return false}});
+  if(ini&&que&&ini.nextElementSibling!==que)ini.after(que);
+  const como=home.querySelector('[data-scroll-target="como"]'),cat=home.querySelector('[data-scroll-target="pildoras"]');
+  if(como&&cat&&como.nextElementSibling!==cat)como.after(cat);
+ }
+ const inner=document.querySelector('.page-primary-navigation');
+ if(inner){
+  inner.querySelectorAll('[data-page-nav="experiencia"]').forEach(x=>x.remove());
+  const ini=inner.querySelector('[data-page-nav="inicio"]'),que=inner.querySelector('[data-page-nav="diversidd"]');
+  if(ini&&que&&ini.nextElementSibling!==que)ini.after(que);
+  const met=inner.querySelector('[data-page-nav="metodo"]'),cat=inner.querySelector('[data-page-nav="pildoras"]');
+  if(met&&cat&&met.nextElementSibling!==cat)met.after(cat);
+ }
+}
 function homeMore(){
  if(path!=='/'||document.getElementById('que-es'))return;
  const como=document.getElementById('como');if(!como)return;
  const sec=(id,label,cls)=>{const s=el('section','view method-view dvd-more '+(cls||''));s.id=id;s.dataset.scrollSection=id;s.setAttribute('aria-labelledby',id+'-title');return s;};
  const go=(href,txt,primary)=>`<a class="${primary?'primary-action':'method-more'}" href="${href}">${txt}${primary?' <span aria-hidden="true">→</span>':''}</a>`;
  // 1 · Qué es Diversidd
+ // 02-12-2026 (Mireia): primer apartado tras la portada: un párrafo que dice qué es Diversidd y para qué sirve, y los logos
+ // de clientes (el apartado «Experiencia» desaparece). «Qué hacemos» no se repite aquí: es el apartado siguiente.
  const a=sec('que-es','','dvd-more-que');
  a.innerHTML=`<div class="method-intro"><p class="overline">${t('Qué es Diversidd','Què és Diversidd','About Diversidd')}</p>
   <h2 id="que-es-title">${t('La diversidad ya está.<br>La inclusión se diseña.','La diversitat ja hi és.<br>La inclusió es dissenya.','Diversity is already here.<br>Inclusion is designed.')}</h2>
-  <p>${t('Ayudamos a las organizaciones a convertir una realidad diversa en decisiones, relaciones y sistemas donde más personas puedan participar, aportar y avanzar.','Ajudem les organitzacions a convertir una realitat diversa en decisions, relacions i sistemes on més persones puguin participar, aportar i avançar.','We help organisations turn a diverse reality into decisions, relationships and systems in which more people can participate, contribute and progress.')}</p></div>
-  <p class="dvd-more-quote">${t('No añadimos diversidad. Diseñamos para la que ya existe.','No afegim diversitat. Dissenyem per a la que ja existeix.','We do not add diversity. We design for the diversity that already exists.')}</p>
-  <p class="dvd-more-note">${t('Diversidd es el área de diversidad e inclusión de IDD Consultoría.','Diversidd és l’àrea de diversitat i inclusió d’IDD Consultoría.','Diversidd is the diversity and inclusion area of IDD Consultoría.')}</p>
-  ${go('/diversidd/',t('Conocer Diversidd','Conèixer Diversidd','About Diversidd'),true)}`;
+  <p>${t('Diversidd es el área de diversidad e inclusión de IDD Consultoría. Sirve para que empresas, administraciones y entidades conviertan una realidad diversa en decisiones, relaciones y sistemas donde más personas puedan participar, aportar y avanzar.','Diversidd és l’àrea de diversitat i inclusió d’IDD Consultoría. Serveix perquè empreses, administracions i entitats converteixin una realitat diversa en decisions, relacions i sistemes on més persones puguin participar, aportar i avançar.','Diversidd is the diversity and inclusion area of IDD Consultoría. It helps companies, public administrations and organisations turn a diverse reality into decisions, relationships and systems in which more people can participate, contribute and progress.')}</p></div>
+  <div class="dvd-que-clients"></div>`;
+ // Clientes: los logos de «Experiencia» pasan aquí, en una cinta que se desliza sola (como en la web de IDD)
+ const exp=document.getElementById('experiencia');
+ const lis=exp?[...exp.querySelectorAll('.dvd-clients li')]:[];
+ if(lis.length){
+  const box=a.querySelector('.dvd-que-clients');
+  box.innerHTML=`<p class="dvd-que-clients-title">${t('Organizaciones con las que hemos trabajado','Organitzacions amb les quals hem treballat','Organisations we have worked with')}</p>
+   <div class="dvd-logos" role="region" aria-label="${t('Organizaciones con las que hemos trabajado','Organitzacions amb les quals hem treballat','Organisations we have worked with')}" tabindex="0"><ul class="dvd-logos-track"></ul></div>`;
+  const track=box.querySelector('.dvd-logos-track');
+  const tiles=lis.map(li=>{const img=li.querySelector('img'),name=(li.querySelector('strong')||{}).textContent||'';if(!img)return null;
+   const tile=el('li','dvd-logo');const im=new Image();im.alt=name.trim();im.decoding='async';im.src=img.src;tile.append(im);return tile;}).filter(Boolean);
+  tiles.forEach(x=>track.append(x));
+  tiles.forEach(x=>{const c=x.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelector('img').alt='';track.append(c);});
+  box.querySelector('.dvd-logos').style.setProperty('--dvd-logos-s',Math.max(28,tiles.length*4)+'s');
+  logoSizes(track);addEventListener('resize',()=>logoSizes(track));
+ }
+ if(exp)exp.remove();
  // 2 · Tazas
  const b=sec('tazas-diversidd','','dvd-more-tazas');
  const cups=[['#dfcc74','acoso',['Amarilla','Groga','Yellow']],['#7d9ed2','sesgos',['Azul','Blava','Blue']],['#d28bb8','comunicacion',['Rosa','Rosa','Pink']],['#8bbb68','liderazgo',['Verde','Verda','Green']]];
  b.innerHTML=`<div class="method-intro"><p class="overline">${t('Tazas Diversidd','Tasses Diversidd','Diversidd mugs')}</p>
   <h2 id="tazas-diversidd-title">${t('Cuatro ideas.<br>Cuatro tazas.','Quatre idees.<br>Quatre tasses.','Four ideas.<br>Four mugs.')}</h2>
   <p>${t('Los diseños originales Diversidd toman forma en una colección pensada para regalar, reconocer, sensibilizar o abrir una conversación dentro de una organización.','Els dissenys originals Diversidd prenen forma en una col·lecció pensada per regalar, reconèixer, sensibilitzar o obrir una conversa dins d’una organització.','The original Diversidd designs take shape in a collection created for gifting, recognition, awareness or opening a conversation within an organisation.')}</p></div>
-  <ol class="dvd-more-cups">${cups.map(([c,id,col],i)=>`<li><a href="/tazas/#modelos" style="--cup:${c}"><span class="dvd-more-cup" aria-hidden="true"></span><span class="dvd-more-num">0${i+1} · ${t(...col)}</span><strong>${N(id)}</strong></a></li>`).join('')}</ol>
+  <ol class="dvd-more-cups">${cups.map(([c,id,col],i)=>`<li><a href="${contactLink(`tipo=tazas&modelo=${id}&origen=tazas`)}" style="--cup:${c}"><span class="dvd-more-cup" aria-hidden="true"></span><span class="dvd-more-num">0${i+1} · ${t(...col)}</span><strong>${N(id)}</strong></a></li>`).join('')}</ol>
   ${go('/tazas/',t('Ver los cuatro modelos','Veure els quatre models','View the four models'),true)}`;
  b.querySelectorAll('.dvd-more-cup').forEach((box,i)=>{const art=artwork(cups[i][1]);if(art)box.append(art);});
  // 3 · Preguntas frecuentes
@@ -5382,7 +5463,8 @@ function homeMore(){
   <p>${t('No hace falta que conozcas el nombre de la solución ni que traigas un encargo cerrado. Describe la situación y te ayudaremos a convertirla en un siguiente paso.','No cal que coneguis el nom de la solució ni que portis un encàrrec tancat. Descriu la situació i t’ajudarem a convertir-la en un pas següent.','You do not need to know the name of the solution or arrive with a fixed brief. Describe the situation and we will help turn it into a next step.')}</p></div>
   <ol class="process-list dvd-more-steps">${[[t('Qué está pasando','Què està passant','What is happening'),t('o qué oportunidad queréis activar.','o quina oportunitat voleu activar.','or what opportunity you want to unlock.')],[t('A quién afecta','A qui afecta','Who it affects'),t('y quién debería participar.','i qui hi hauria de participar.','and who should take part.')],[t('Qué debería cambiar','Què hauria de canviar','What should change'),t('después de la intervención.','després de la intervenció.','after the intervention.')],[t('Qué condicionantes existen','Quins condicionants hi ha','What constraints exist'),t('fechas, alcance o modalidad.','dates, abast o modalitat.','dates, scope or format.')]].map(([h,p],i)=>`<li><span>0${i+1}</span><div><h3>${h}</h3><p>${p}</p></div></li>`).join('')}</ol>
   ${go(contactLink('tipo=orientacion&origen=orientacion'),t('Preparar una solicitud','Preparar una sol·licitud','Prepare a request'),true)}`;
- como.after(a,b,c,d);
+ como.after(b,c,d);
+ const ini=document.getElementById('inicio');if(ini)ini.after(a);else como.before(a);
  // Menú: en la portada, los cuatro bajan a su apartado y se iluminan igual que los demás
  try{MORE.forEach(m=>{sectionTitles[m.id]=t(...m.title);});}catch(e){}
  const links=[...document.querySelectorAll('.primary-nav a.nav-item')];
@@ -5560,7 +5642,7 @@ function addPill(id,open){const c=cartItems();const f=c.find(x=>x.id===id);if(f)
 function pillMeta(){return `<span>${t('Píldora online','Píndola en línia','Online bite-sized course')}</span><span>1 h</span><span>${t('A tu ritmo','Al teu ritme','Self-paced')}</span>`;}
 function pillCatalog(){
  if(path!=='/'||document.getElementById('pildoras'))return;
- const after=document.getElementById('que-es')||document.getElementById('como');if(!after)return;
+ const after=document.getElementById('como')||document.getElementById('que-es');if(!after)return; // 02-12-2026: Qué es pasa arriba; el catálogo sigue tras Cómo trabajamos
  const sec=el('section','view method-view dvd-more dvd-pills');sec.id='pildoras';sec.dataset.scrollSection='pildoras';sec.setAttribute('aria-labelledby','pildoras-title');
  sec.innerHTML=`<div class="method-intro"><p class="overline">${t('Catálogo','Catàleg','Catalogue')}</p>
   <h2 id="pildoras-title">${t('Siete píldoras.<br>Una hora cada una.','Set píndoles.<br>Una hora cadascuna.','Seven courses.<br>One hour each.')}</h2>
@@ -5734,15 +5816,13 @@ function buildScript(){
  if(path==='/'){
   return {host:'comunicacion',steps:[
    {sec:'#inicio',welcome:true,onShow:castWave},
-   {sec:'#experiencia',who:'igualdad',key:'home:exp',text:()=>t('Banca, seguros, industria, ayuntamientos… Hemos trabajado codo con codo con organizaciones muy distintas.','Banca, assegurances, indústria, ajuntaments… Hem treballat colze a colze amb organitzacions molt diferents.','Banks, insurers, industry, city councils… We have worked side by side with very different organisations.'),
-    cta:'.trust-action',hint:()=>t('¿La vuestra podría estar en esta lista? Empezamos hablando.','La vostra podria ser en aquesta llista? Comencem parlant.','Could yours be on this list? We start with a conversation.')},
+   {sec:'#que-es',who:'liderazgo',key:'home:quees',text:()=>t('Esto somos: el área de diversidad e inclusión de IDD Consultoría. No añadimos diversidad; diseñamos para la que ya hay.','Això som: l’àrea de diversitat i inclusió d’IDD Consultoría. No afegim diversitat; dissenyem per a la que ja hi ha.','This is us: the diversity and inclusion area of IDD Consultoría. We do not add diversity; we design for the diversity already there.')},
    {sec:'#servicios',who:'administracion',key:'home:serv',text:()=>t('Cinco formatos que se pueden combinar. Pasa el ratón por cada uno y te sale quien mejor lo conoce.','Cinc formats que es poden combinar. Passa el ratolí per cadascun i et sortirà qui el coneix millor.','Five formats you can combine. Hover over each one and the character who knows it best pops up.'),
     cta:'.format-switch a',hint:()=>t('¿Dudas entre formatos? Empieza por uno y lo ajustamos juntos.','Tens dubtes entre formats? Comença per un i l’ajustem plegats.','Not sure which format? Start with one and we will adjust it together.')},
    {sec:'#areas',offstage:true},
    {sec:'#como',who:'discapacidad',key:'home:como',text:()=>t('Cuatro pasos, sin obstáculos: escuchamos, enfocamos, activamos y damos continuidad.','Quatre passos, sense obstacles: escoltem, enfoquem, activem i donem continuïtat.','Four steps, no obstacles: we listen, focus, activate and follow through.'),onShow:processHop,
     cta:'.method-view>.primary-action',hint:()=>t('Cuando quieras, cuéntanos el reto. Sin tecnicismos.','Quan vulguis, explica’ns el repte. Sense tecnicismes.','Whenever you like, tell us the challenge. No jargon needed.'),
     actions:()=>[{label:t('Contar mi reto →','Explicar el meu repte →','Tell us your challenge →'),href:contactLink('tipo=orientacion&origen=orientacion')}]},
-   {sec:'#que-es',who:'liderazgo',key:'home:quees',text:()=>t('Esto somos: el área de diversidad e inclusión de IDD Consultoría. No añadimos diversidad; diseñamos para la que ya hay.','Això som: l’àrea de diversitat i inclusió d’IDD Consultoría. No afegim diversitat; dissenyem per a la que ja hi ha.','This is us: the diversity and inclusion area of IDD Consultoría. We do not add diversity; we design for the diversity already there.')},
    {sec:'#pildoras',who:'sesgos',key:'home:pildoras',text:()=>t('Siete píldoras de una hora para hacer a tu ritmo. Pulsa «Ver ficha» y te cuento de qué va cada una.','Set píndoles d’una hora per fer al teu ritme. Prem «Veure la fitxa» i t’explico de què va cadascuna.','Seven one-hour courses to take at your own pace. Click “Details” and I will tell you what each one covers.')},
    {sec:'#tazas-diversidd',offstage:true},
    {sec:'#preguntas',who:'sesgos',key:'home:faq',text:()=>t('Las dudas de siempre, resueltas. Pulsa una pregunta y se abre.','Els dubtes de sempre, resolts. Prem una pregunta i s’obre.','The usual questions, answered. Click one and it opens.')},
@@ -6047,6 +6127,10 @@ function swapLogos(){
 const CUPS={'#dfcc74':'acoso','#7d9ed2':'sesgos','#d28bb8':'comunicacion','#8bbb68':'liderazgo'};
 function cups(){
  document.querySelectorAll('.cups-product-grid article').forEach(art=>{
+  // 02-12-2026: toda la tarjeta lleva a la solicitud de esa taza (como las fichas del catálogo); con teclado sigue el botón
+  const go=art.querySelector('a[href*="tipo=tazas"]');
+  if(go&&!art.dataset.dvdClick){art.dataset.dvdClick='1';art.classList.add('dvd-cup-card');
+   art.addEventListener('click',e=>{if(e.target.closest('a,button,input,select,textarea')||String(getSelection()||'').trim())return;if(e.metaKey||e.ctrlKey){open(go.href,'_blank');return;}go.click();});}
   const id=CUPS[(art.style.getPropertyValue('--cup')||'').trim().toLowerCase()];const box=art.querySelector(':scope>div');
   if(!id||!box||box.querySelector('.dvd-perch'))return;
   const perch=el('span','dvd-perch');perch.setAttribute('aria-hidden','true');
@@ -6113,8 +6197,12 @@ function fixLang(root){
  if(map[document.title])document.title=map[document.title];
  document.title=document.title.replace('Página no encontrada',map['Página no encontrada']);
 }
+/* 02-12-2026 (Mireia): en el formulario, los mensajes que se rellenan solos (tazas, píldoras, orientación…) dicen
+   «Diversidd», no «DIVERSIDD». brandName solo cambia texto visible; esto cambia lo escrito dentro de los campos. */
+function formBrand(){document.querySelectorAll('form textarea,form input[type="text"],form input:not([type])').forEach(f=>{if(/DIVERSIDD|DiversIDD/.test(f.value))f.value=f.value.replace(/DIVERSIDD|DiversIDD/g,'Diversidd');});}
 function watchBrand(){
  brandName();fixLang();let tm=0;
+ formBrand();[300,900,2000,4000].forEach(ms=>setTimeout(formBrand,ms));document.addEventListener('change',()=>setTimeout(formBrand,30),true);document.addEventListener('click',()=>setTimeout(formBrand,60),true);
  new MutationObserver(ms=>{if(ms.some(m=>[...m.addedNodes].some(n=>n.nodeType===1?!n.closest('.dvd-guide'):/DIVERSIDD/.test(n.nodeValue||''))||(m.type==='characterData'&&/DIVERSIDD/.test(m.target.nodeValue||'')))){clearTimeout(tm);tm=setTimeout(()=>{brandName();fixLang();companyName();},60);}}).observe(document.body,{childList:true,subtree:true,characterData:true});
  [400,1200].forEach(ms=>setTimeout(()=>{brandName();fixLang();companyName();},ms));companyName();
 }
@@ -6225,7 +6313,7 @@ function serviceFAQ(){
 function init(){
  if(Object.keys(allRigs()).length<8)return;
  document.querySelectorAll('.companion-heading').forEach(b=>{const t=b.querySelector('.chapter-text');if(t)b.before(...t.childNodes);b.remove();});
- copyTweaks();[500,1500].forEach(ms=>setTimeout(copyTweaks,ms));swapLogos();menuIcon();[400,1500].forEach(ms=>setTimeout(menuIcon,ms));swapSpiral();[300,1000,2500].forEach(ms=>setTimeout(swapSpiral,ms));languageNames();shareButton();watchBrand();scrollMemory();homeMore();homeTrailer();[300,900,2000,4000].forEach(ms=>setTimeout(homeTrailer,ms));pillCatalog();catalogNav();[400,1200,3000].forEach(ms=>setTimeout(catalogNav,ms));cartUI();setTimeout(cartToForm,700);poster();buildGuide();
+ copyTweaks();[500,1500].forEach(ms=>setTimeout(copyTweaks,ms));swapLogos();menuIcon();[400,1500].forEach(ms=>setTimeout(menuIcon,ms));swapSpiral();[300,1000,2500].forEach(ms=>setTimeout(swapSpiral,ms));languageNames();shareButton();watchBrand();scrollMemory();homeMore();homeTrailer();[300,900,2000,4000].forEach(ms=>setTimeout(homeTrailer,ms));pillCatalog();catalogNav();menuOrder();[400,1200,3000].forEach(ms=>setTimeout(()=>{catalogNav();menuOrder();},ms));cartUI();setTimeout(cartToForm,700);poster();buildGuide();
  const script=buildScript();
  if(script.area){if(!S.visited.includes(script.area))S.visited.push(script.area);S.chosen=script.area;save();renderTrail();}
  S.views++;save();G.root.classList.toggle('is-calm',calm());
