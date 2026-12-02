@@ -4462,6 +4462,18 @@ html{scroll-padding-top:calc(var(--head-h,72px) + 56px)}
 .dvd-pill-link:focus-visible{outline:2px solid var(--dvd-blue,#2d3dff);outline-offset:3px}
 /* 25-11-2026: sin botón de pausa de los personajes (lo pidió Mireia); con «reducir movimiento» del sistema se paran igual */
 .motion-control{display:none!important}
+
+/* 02-12-2026 · mismo tamaño en todos los ordenadores (Windows y Mac) */
+/* El tráiler de «Qué hacemos» ocupaba todo el ancho: en un portátil con Windows (pantalla más baja) llenaba la pantalla entera.
+   Ahora cabe siempre entero con margen (máx. 1040 px de ancho y nunca más alto que la pantalla menos la cabecera). */
+.dvd-trailer{max-width:max(min(100%,300px),min(100%,1040px,calc((100svh - 230px) * 16 / 9)))}
+/* Los titulares de las páginas interiores crecían más que el de la portada en pantallas altas (hasta 80 px):
+   ahora siguen la misma escala que la portada, para que no cambie el tamaño de letra al pasar de un apartado a otro. */
+@media (min-width:1101px){
+ .hero h1,.narrative-hero h1,.page-hero h1,.brand-hero h1,.method-hero h1,.cups-page-hero h1{font-size:clamp(44px,min(5.1vw,7.2svh),82px)}
+}
+/* Contacto y Preguntas frecuentes: misma escala que el resto (en un portátil de 1366 px salían más grandes que la portada); tope de 60 px por el formulario */
+@media (min-width:1101px){.faq-intro h1,.contact-guide h1{font-size:clamp(36px,min(5.1vw,7.2svh),60px)}}
 </style><script data-dvd-publicable="">(function(){
 /* Navegación de la versión publicable: direcciones reales por idioma (/, /ca/, /en/) en lugar de la carcasa de la demo */
 var L=document.documentElement.lang||'es';
