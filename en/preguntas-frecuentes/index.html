@@ -4592,7 +4592,7 @@ window.addEventListener('click',function(ev){
 },true);
 })();</script>
 <script src="/dvd-personajes.js"></script>
-<style id="dvd-espera">html.dvd-traduce body{opacity:0}</style><script>(function(){var d=document.documentElement;d.classList.add('dvd-traduce');function ver(){d.classList.remove('dvd-traduce')}setTimeout(ver,3000);document.addEventListener('DOMContentLoaded',function(){requestAnimationFrame(function(){requestAnimationFrame(ver)})},{once:true});})();</script>
+<style id="dvd-espera">html.dvd-cargando{background:#faf6ee}html.dvd-cargando body{opacity:0}html.dvd-mostrar body{transition:opacity .18s ease}</style><script>(function(){var d=document.documentElement,hecho=false;d.classList.add('dvd-cargando');function ver(){if(hecho)return;hecho=true;d.classList.add('dvd-mostrar');d.classList.remove('dvd-cargando');setTimeout(function(){d.classList.remove('dvd-mostrar')},400)}setTimeout(ver,3000);document.addEventListener('DOMContentLoaded',function(){var f=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();Promise.race([f,new Promise(function(r){setTimeout(r,1200)})]).then(function(){setTimeout(ver,60);if(window.requestAnimationFrame)requestAnimationFrame(function(){requestAnimationFrame(ver)})})},{once:true});})();</script>
 <meta content="index, follow, max-image-preview:large" name="robots"/>
 <link href="https://www.diversidd.com/en/preguntas-frecuentes/" rel="canonical"/>
 <link href="https://www.diversidd.com/preguntas-frecuentes/" hreflang="es" rel="alternate"/>
