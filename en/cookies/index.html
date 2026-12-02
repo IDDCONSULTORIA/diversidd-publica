@@ -4549,6 +4549,11 @@ html{scroll-padding-top:calc(var(--head-h,72px) + 56px)}
 }
 /* Contacto y Preguntas frecuentes: misma escala que el resto (en un portátil de 1366 px salían más grandes que la portada); tope de 60 px por el formulario */
 @media (min-width:1101px){.faq-intro h1,.contact-guide h1{font-size:clamp(36px,min(5.1vw,7.2svh),60px)}}
+/* 02-12-2026 · la portada ocupa toda la pantalla en ordenador y tablet (antes, sobre todo en Windows,
+   asomaba por abajo el apartado siguiente). El contenido queda centrado en vertical; en móvil no cambia nada. */
+@media (min-width:761px){
+ #inicio .welcome{min-height:calc(100svh - var(--topbar,62px))!important} /* !important: otra regla de la base la fuerza a 0 */
+}
 </style><script data-dvd-publicable="">(function(){
 /* Navegación de la versión publicable: direcciones reales por idioma (/, /ca/, /en/) en lugar de la carcasa de la demo */
 var L=document.documentElement.lang||'es';
