@@ -4712,6 +4712,9 @@ p.overline{width:fit-content!important;max-width:100%}
 .format-switch a:hover,.format-switch a:focus-visible{color:var(--dvd-ink,#161729)!important}
 @media (prefers-reduced-motion:reduce){.format-switch a small{transition:none}}
 .format-switch a>span{font-size:.8rem!important}
+/* 10-12-2026 (Mireia, antispam): aviso encima del formulario de contacto. Color fijo en tinta (en IDD una regla lo dejaba en blanco) */
+.contact-form .dvd-form-aviso{margin:6px 0 18px;padding:14px 16px;border:2px solid var(--dvd-ink,#161729);border-radius:14px;background:#fff6c2;
+ color:#161729!important;font-size:.92rem;line-height:1.45;font-weight:600;box-shadow:3px 3px 0 var(--dvd-ink,#161729)}
 </style><script data-dvd-publicable="">(function(){
 /* Navegación de la versión publicable: direcciones reales por idioma (/, /ca/, /en/) en lugar de la carcasa de la demo */
 var L=document.documentElement.lang||'es';
@@ -4753,7 +4756,7 @@ window.addEventListener('click',function(ev){
 <link href="/favicon-192.png" rel="icon" sizes="192x192" type="image/png"/>
 <link href="/favicon.ico" rel="icon" sizes="any"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.diversidd.com/#organizacion", "name": "Diversidd", "url": "https://www.diversidd.com/", "logo": "https://www.diversidd.com/diversidd-logo.png", "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "url": "https://www.diversidd.com/contacto/", "availableLanguage": ["es", "ca", "en"]}, "sameAs": ["https://www.instagram.com/diversidd_/", "https://www.linkedin.com/company/diversidd/"], "parentOrganization": {"@type": "Organization", "name": "IDD Consultoría (Innovación y Desarrollo Directivo, S.L.)", "url": "https://www.iddconsultoria.com/"}}, {"@type": "WebPage", "@id": "https://www.diversidd.com/en/contacto/#pagina", "url": "https://www.diversidd.com/en/contacto/", "name": "Contact | Diversidd", "description": "Tell Diversidd what your organisation needs and prepare a request for training, consultancy, a plan or ongoing support.", "inLanguage": "en", "isPartOf": {"@id": "https://www.diversidd.com/#web"}, "publisher": {"@id": "https://www.diversidd.com/#organizacion"}, "text": "Diversidd request Tell us what you would like to be different. You do not need to know the name of the solution or arrive with a fixed brief. Describe the situation and we will help turn it into a next step. Four pointers are enough. A good request does not need technical language. It helps us to know: 01 What is happening or which opportunity you want to activate. 02 Who it affects and who should participate. 03 What should change after the intervention. 04 What constraints exist : dates, scope or format. Prepare a request Full name Organisation Work email Telephone optional What do you need? Select an option Team training (delivery format to be confirmed) In-person training or webinar Online training or learning bites Consultancy or assessment Plan or protocol Talk Diversidd mugs I need guidance What is happening and what would you like to achieve? I have read the privacy information and agree to the processing needed to respond to my request. Send request → Your request goes straight to the Diversidd team. We will reply to the email address you give us."}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.diversidd.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://www.diversidd.com/en/contacto/"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.diversidd.com/#organizacion", "name": "Diversidd", "url": "https://www.diversidd.com/", "logo": "https://www.diversidd.com/diversidd-logo.png", "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "url": "https://www.diversidd.com/contacto/", "availableLanguage": ["es", "ca", "en"]}, "sameAs": ["https://www.instagram.com/diversidd_/", "https://www.linkedin.com/company/diversidd/"], "parentOrganization": {"@type": "Organization", "name": "IDD Consultoría (Innovación y Desarrollo Directivo, S.L.)", "url": "https://www.iddconsultoria.com/"}}, {"@type": "WebPage", "@id": "https://www.diversidd.com/en/contacto/#pagina", "url": "https://www.diversidd.com/en/contacto/", "name": "Contact | Diversidd", "description": "Tell Diversidd what your organisation needs and prepare a request for training, consultancy, a plan or ongoing support.", "inLanguage": "en", "isPartOf": {"@id": "https://www.diversidd.com/#web"}, "publisher": {"@id": "https://www.diversidd.com/#organizacion"}, "text": "Diversidd request Tell us what you would like to be different. You do not need to know the name of the solution or arrive with a fixed brief. Describe the situation and we will help turn it into a next step. Four pointers are enough. A good request does not need technical language. It helps us to know: 01 What is happening or which opportunity you want to activate. 02 Who it affects and who should participate. 03 What should change after the intervention. 04 What constraints exist : dates, scope or format. Prepare a request This form is for enquiries about Diversidd training, consultancy, plans and protocols, talks and mugs. Enquiries about other matters and commercial, advertising or partnership proposals will not receive a reply. Full name Organisation Work email Telephone optional What do you need? Select an option Team training (delivery format to be confirmed) In-person training or webinar Online training or learning bites Consultancy or assessment Plan or protocol Talk Diversidd mugs I need guidance What is happening and what would you like to achieve? I have read the privacy information and agree to the processing needed to respond to my request. Send request → Your request goes straight to the Diversidd team. We will reply to the email address you give us."}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.diversidd.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://www.diversidd.com/en/contacto/"}]}]}</script>
 </head>
 <body data-demo-design="editorial" style="--accent:#51a3a3">
 <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -6689,7 +6692,35 @@ function simplifyForm(){
  const f=document.querySelector('[data-contact-form]');if(!f)return;
  ['contact-audience','contact-timing'].forEach(id=>{f.querySelector('#'+id)?.remove();f.querySelector(`label[for="${id}"]`)?.remove();});
  const m=f.querySelector('#contact-message');
- if(m)m.placeholder=t('Cuéntalo con tus palabras: qué está pasando, a quién va dirigido y si hay alguna fecha.','Explica-ho amb les teves paraules: què està passant, a qui va adreçat i si hi ha alguna data.','In your own words: what is happening, who it is for and whether there is a date.');
+ // 10-12-2026 (Mireia, antispam): ejemplo de consulta real en el cuadro del mensaje
+ if(m)m.placeholder=t('Por ejemplo: somos una empresa de 80 personas y queremos formar a los mandos en prevención del acoso antes del verano. ¿Qué nos proponéis?','Per exemple: som una empresa de 80 persones i volem formar els comandaments en prevenció de l’assetjament abans de l’estiu. Què ens proposeu?','For example: we are a company of 80 people and want to train our managers in harassment prevention before the summer. What would you suggest?');
+ // 10-12-2026 (Mireia): aviso encima del formulario, como en iddconsultoria.com
+ if(!f.querySelector('.dvd-form-aviso')){
+  const av=document.createElement('p');av.className='dvd-form-aviso';
+  av.textContent=t('Este formulario es para consultas sobre formación, consultoría, planes y protocolos, conferencias y tazas de Diversidd. Las consultas sobre otros temas y las propuestas comerciales, de publicidad o de colaboración no recibirán respuesta.',
+   'Aquest formulari és per a consultes sobre formació, consultoria, plans i protocols, conferències i tasses de Diversidd. Les consultes sobre altres temes i les propostes comercials, de publicitat o de col·laboració no rebran resposta.',
+   'This form is for enquiries about Diversidd training, consultancy, plans and protocols, talks and mugs. Enquiries about other matters and commercial, advertising or partnership proposals will not receive a reply.');
+  const k=f.querySelector('.form-kicker');(k||f.firstElementChild).after(av);
+ }
+ antiBots(f);
+}
+// 10-12-2026 (Mireia, antispam como en iddconsultoria.com): campo trampa fuera de pantalla y 5 s mínimos desde que se
+// empieza a usar el formulario. Si salta, no se envía nada y se enseña el mismo «enviada» de siempre (el bot no se entera).
+function antiBots(f){
+ if(f.dataset.dvdAntibots)return;f.dataset.dvdAntibots='1';
+ const hp=f.querySelector('[name="website"]');
+ if(hp){hp.setAttribute('autocomplete','off');hp.tabIndex=-1;const w=hp.closest('.hp-field');if(w){w.setAttribute('aria-hidden','true');w.style.cssText='position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important';}}
+ let t0=0;const start=()=>{if(!t0)t0=Date.now();};
+ f.addEventListener('focusin',start);f.addEventListener('pointerdown',start);
+ document.addEventListener('submit',e=>{
+  if(e.target!==f||!f.checkValidity())return; // los campos que faltan los sigue marcando la web
+  const rapido=!t0||Date.now()-t0<5000;
+  if(!(hp&&hp.value)&&!rapido)return; // persona: sigue el envío normal
+  e.preventDefault();e.stopImmediatePropagation();
+  const st=f.querySelector('[data-contact-status]');
+  if(st){st.dataset.dvdState='ok';st.textContent=t('Solicitud enviada. La hemos recibido y te responderemos en breve.','Sol·licitud enviada. L’hem rebuda i et respondrem aviat.','Request sent. We have received it and will reply shortly.');}
+  f.reset();
+ },true);
 }
 const PAGO_PRONTO=()=>!(SHOPIFY.tienda&&SHOPIFY.clave&&PILLS.every(p=>SHOPIFY.variantes[p.id])); // hasta que estén las 7 conectadas
 function faqShop(){ // la respuesta original decía que no se puede comprar nada en la web: ahora las píldoras sí
