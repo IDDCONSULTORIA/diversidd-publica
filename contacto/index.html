@@ -99,9 +99,9 @@ window.__DEMO_HASH__ = location.hash;
 <meta content="Contacto | Diversidd" property="og:title"/>
 <meta content="Cuéntale a Diversidd qué necesita tu organización y prepara una solicitud de formación, consultoría, plan o acompañamiento." property="og:description"/>
 
-<meta content="/assets/brand/social-card.png" property="og:image"/>
-<meta content="1200" property="og:image:width"/>
-<meta content="630" property="og:image:height"/>
+
+
+
 
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -4660,6 +4660,9 @@ html{scroll-padding-top:calc(var(--head-h,72px) + 56px)}
    la llena de alto, así todas las tarjetas se ven iguales sin recolorear ninguna marca */
 .dvd-logo-tile.is-badge{padding:8px 10px}
 .dvd-logo-tile.is-badge img{height:100%;width:auto;max-width:100%;object-fit:contain}
+/* 10-12-2026: logo nuevo (Climate Crisis, ≈5,6:1). Es mucho más ancho y bajo que el anterior:
+   en el menú lateral ocupa todo el ancho útil para que no quede diminuto */
+.page-sidebar .brand-lockup .dvd-logo-box,.sidebar .brand .dvd-logo-box{width:152px;min-width:152px;max-width:152px}
 </style><script data-dvd-publicable="">(function(){
 /* Navegación de la versión publicable: direcciones reales por idioma (/, /ca/, /en/) en lugar de la carcasa de la demo */
 var L=document.documentElement.lang||'es';
@@ -4693,12 +4696,15 @@ window.addEventListener('click',function(ev){
 <meta content="ca_ES" property="og:locale:alternate"/>
 <meta content="en_GB" property="og:locale:alternate"/>
 <meta content="https://www.diversidd.com/diversidd-redes.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Diversidd" property="og:image:alt"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Diversidd" property="og:site_name"/>
 <link href="/favicon-192.png" rel="icon" sizes="192x192" type="image/png"/>
 <link href="/favicon.ico" rel="icon" sizes="any"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.diversidd.com/#organizacion", "name": "Diversidd", "url": "https://www.diversidd.com/", "logo": "https://www.diversidd.com/diversidd-redes.png", "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "url": "https://www.diversidd.com/contacto/", "availableLanguage": ["es", "ca", "en"]}, "sameAs": ["https://www.instagram.com/diversidd_/", "https://www.linkedin.com/company/diversidd/"], "parentOrganization": {"@type": "Organization", "name": "IDD Consultoría (Innovación y Desarrollo Directivo, S.L.)", "url": "https://www.iddconsultoria.com/"}}, {"@type": "WebPage", "@id": "https://www.diversidd.com/contacto/#pagina", "url": "https://www.diversidd.com/contacto/", "name": "Contacto | Diversidd", "description": "Cuéntale a Diversidd qué necesita tu organización y prepara una solicitud de formación, consultoría, plan o acompañamiento.", "inLanguage": "es", "isPartOf": {"@id": "https://www.diversidd.com/#web"}, "publisher": {"@id": "https://www.diversidd.com/#organizacion"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://www.diversidd.com/"}, {"@type": "ListItem", "position": 2, "name": "Contacto", "item": "https://www.diversidd.com/contacto/"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.diversidd.com/#organizacion", "name": "Diversidd", "url": "https://www.diversidd.com/", "logo": "https://www.diversidd.com/diversidd-logo.png", "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "url": "https://www.diversidd.com/contacto/", "availableLanguage": ["es", "ca", "en"]}, "sameAs": ["https://www.instagram.com/diversidd_/", "https://www.linkedin.com/company/diversidd/"], "parentOrganization": {"@type": "Organization", "name": "IDD Consultoría (Innovación y Desarrollo Directivo, S.L.)", "url": "https://www.iddconsultoria.com/"}}, {"@type": "WebPage", "@id": "https://www.diversidd.com/contacto/#pagina", "url": "https://www.diversidd.com/contacto/", "name": "Contacto | Diversidd", "description": "Cuéntale a Diversidd qué necesita tu organización y prepara una solicitud de formación, consultoría, plan o acompañamiento.", "inLanguage": "es", "isPartOf": {"@id": "https://www.diversidd.com/#web"}, "publisher": {"@id": "https://www.diversidd.com/#organizacion"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://www.diversidd.com/"}, {"@type": "ListItem", "position": 2, "name": "Contacto", "item": "https://www.diversidd.com/contacto/"}]}]}</script>
 </head>
 <body data-demo-design="editorial" style="--accent:#51a3a3">
 <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -5918,8 +5924,9 @@ function shareButton(){
  wrap.addEventListener('focusout',e=>{if(!menu.hidden&&e.relatedTarget&&!wrap.contains(e.relatedTarget))close();});
 }
 
-/* ---------- la espiral del menú lateral pasa a ser el icono de Diversidd: «d» + punto braille rosa (19-11-2026) ---------- */
-function iconSVG(){return `<svg class="dvd-icon" viewBox="0 0 96 96" role="img" aria-label="Diversidd" xmlns="http://www.w3.org/2000/svg"><circle cx="48" cy="48" r="48" fill="#ec6f36"/><text x="26.5" y="70" textLength="29" lengthAdjust="spacingAndGlyphs" fill="#fffaf2" font-family="'Bricolage Grotesque','Arial Narrow',Impact,sans-serif" font-size="74" font-weight="800" style="font-stretch:75%;font-variation-settings:'opsz' 96,'wdth' 75">d</text><circle cx="66.5" cy="63.5" r="8.6" fill="#fffaf2"/><circle cx="66.5" cy="63.5" r="6.4" fill="#e23d7c"/></svg>`;}
+/* ---------- la espiral del menú lateral pasa a ser el icono de Diversidd (logo nuevo, 10-12-2026: «d» de Climate Crisis con el palo alargado
+   en crema + punto rosa con aro, sobre círculo naranja; vector, no depende de la fuente) ---------- */
+function iconSVG(){return `<svg class="dvd-icon" role="img" aria-label="Diversidd" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2048 2048"><circle cx="1024.0" cy="1024.0" r="1024.0" fill="#ec6f36"/><g transform="translate(276.6,1431.7) scale(1.0128,-1.0128)" fill="#fffaf2"><path d="M594 0Q594 54 594.0 107.5Q594 161 594.0 214.5Q594 268 594 321Q594 340 584.0 354.0Q574 368 557.0 377.0Q540 386 519.0 390.5Q498 395 475 395Q417 395 388.5 372.0Q360 349 360 321Q360 300 372.5 283.0Q385 266 410.5 255.5Q436 245 475 245Q517 245 550.0 260.0Q583 275 593 309L513 0Q481 -8 452.0 -11.5Q423 -15 385 -15Q308 -15 240.0 6.5Q172 28 120.5 70.0Q69 112 39.5 172.0Q10 232 10 309Q10 375 31.0 427.5Q52 480 88.5 519.0Q125 558 173.0 584.0Q221 610 275.5 622.5Q330 635 386 635Q409 635 433.0 633.0Q457 631 480.0 627.0Q503 623 523.5 616.0Q544 609 561.5 599.0Q579 589 592 576Q593 575 593.5 575.5Q594 576 594 577Q594 617 594.0 663.5Q594 710 594 750H940Q940 654 940.0 557.5Q940 461 940 365Q940 274 940.0 183.0Q940 92 940 0Z"/><rect x="594" y="730" width="346" height="90"/></g><circle cx="1551.0" cy="1221.4" r="273.3" fill="#fffaf2"/><circle cx="1551.0" cy="1221.4" r="210.3" fill="#e23d7c"/></svg>`;}
 function swapSpiral(){
  document.querySelectorAll('.specialist-mark img, .page-sidebar-specialist img').forEach(img=>{
   const box=document.createElement('span');box.className='dvd-icon-box';box.setAttribute('aria-hidden','true');box.innerHTML=iconSVG();img.replaceWith(box);
@@ -6471,26 +6478,11 @@ function parade(){
 }
 
 
-/* ================= LOGO (prueba del logo 1: condensado + braille) =================
-   Se dibuja como SVG; el braille dice «diversidd» (d=145 i=24 v=1236 e=15 r=1235 s=234).
-   Variante B (elegida): «idd» en rosa, la marca madre IDD. Variante A: todo naranja (?logo=a). */
-const BRAILLE={d:[1,4,5],i:[2,4],v:[1,2,3,6],e:[1,5],r:[1,2,3,5],s:[2,3,4]};
-function logoSVG(variant,{dots=true}={}){
- // 19-11-2026: letras en su proporción natural y con aire entre ellas, como la «d» del icono
- // (antes se comprimían a un ancho fijo y quedaban pegadas). Avances medidos de Bricolage Grotesque 800, wdth 75, a 196 px.
- const word='diversidd',ADV=[81.5,38.1,75.2,77.8,58.3,75.7,38.0,81.6,81.5],T=6,x0=12;
- const orange='#ec6f36',pink='#e23d7c';
- let x=x0,dotsSvg='',spans='';
- [...word].forEach((ch,i)=>{
-  const fill=variant==='b'?(i<6?orange:pink):orange;
-  spans+=`<tspan x="${x.toFixed(1)}" fill="${fill}">${ch}</tspan>`;
-  const c=x+ADV[i]/2;
-  if(dots)BRAILLE[ch].forEach(n=>{const col=n>3?1:0,row=(n-1)%3;dotsSvg+=`<circle cx="${(c-11+col*22).toFixed(1)}" cy="${16+row*21}" r="7"/>`;});
-  x+=ADV[i]+T;
- });
- const W=Math.round(x-T+x0),top=dots?64:0,H=top+176;
- return `<svg class="dvd-logo" viewBox="0 0 ${W} ${H}" role="img" aria-label="Diversidd" xmlns="http://www.w3.org/2000/svg"><g fill="${variant==='b'?pink:orange}">${dotsSvg}</g><text y="${H-6}" fill="${orange}" font-family="'Bricolage Grotesque','Arial Narrow',Impact,sans-serif" font-size="196" font-weight="800" style="font-stretch:75%;font-variation-settings:'opsz' 96,'wdth' 75">${spans}</text></svg>`;
-}
+/* ================= LOGO (nuevo, 10-12-2026, aprobado por Mireia) =================
+   «diversidd» en Climate Crisis (OFL) convertido a vector: «divers» naranja, «idd» rosa y los puntos de las «i» rosas.
+   Versión «ajustada» (recortada al logo, ≈5,6:1). */
+const LOGO_SVG=`<svg class="dvd-logo" role="img" aria-label="Diversidd" xmlns="http://www.w3.org/2000/svg" viewBox="-40 -1179 6983 1239"><path transform="translate(0.0,0) scale(1,-1)" d="M594 0Q594 54 594.0 107.5Q594 161 594.0 214.5Q594 268 594 321Q594 340 584.0 354.0Q574 368 557.0 377.0Q540 386 519.0 390.5Q498 395 475 395Q417 395 388.5 372.0Q360 349 360 321Q360 300 372.5 283.0Q385 266 410.5 255.5Q436 245 475 245Q517 245 550.0 260.0Q583 275 593 309L513 0Q481 -8 452.0 -11.5Q423 -15 385 -15Q308 -15 240.0 6.5Q172 28 120.5 70.0Q69 112 39.5 172.0Q10 232 10 309Q10 375 31.0 427.5Q52 480 88.5 519.0Q125 558 173.0 584.0Q221 610 275.5 622.5Q330 635 386 635Q409 635 433.0 633.0Q457 631 480.0 627.0Q503 623 523.5 616.0Q544 609 561.5 599.0Q579 589 592 576Q593 575 593.5 575.5Q594 576 594 577Q594 617 594.0 663.5Q594 710 594 750H940Q940 654 940.0 557.5Q940 461 940 365Q940 274 940.0 183.0Q940 92 940 0Z" fill="#ec6f36"/><path transform="translate(960.0,0) scale(1,-1)" d="M20 0Q20 56 20.0 112.5Q20 169 20.0 225.0Q20 281 20.0 337.5Q20 394 20 451Q20 493 20.0 535.5Q20 578 20 620Q78 620 135.5 620.0Q193 620 251.0 620.0Q309 620 366 620Q366 543 366.0 465.5Q366 388 366.0 310.0Q366 232 366.0 154.5Q366 77 366 0Z" fill="#ec6f36"/><path transform="translate(1346.0,0) scale(1,-1)" d="M858 620Q834 542 810.0 464.5Q786 387 762.5 310.0Q739 233 715.0 155.5Q691 78 667 0H190Q171 62 152.0 124.0Q133 186 114.0 248.0Q95 310 75.5 372.0Q56 434 37.0 496.0Q18 558 -1 620H366Q372 585 377.5 550.5Q383 516 389.0 481.0Q395 446 400.5 411.0Q406 376 412.0 341.0Q418 306 423.5 271.5Q429 237 435 202Q436 197 436.5 194.5Q437 192 438.0 192.0Q439 192 439.5 194.5Q440 197 441 202Q447 237 452.5 271.5Q458 306 464.0 341.0Q470 376 475.5 411.0Q481 446 487.0 481.0Q493 516 498.5 550.5Q504 585 510 620Z" fill="#ec6f36"/><path transform="translate(2203.0,0) scale(1,-1)" d="M462 226Q515 226 544.0 245.0Q573 264 574 297L883 196Q865 133 806.5 81.5Q748 30 659.0 0.0Q570 -30 460 -30Q366 -30 284.5 -9.0Q203 12 141.5 54.5Q80 97 45.0 161.0Q10 225 10 310Q10 395 45.0 459.0Q80 523 141.5 565.5Q203 608 285.0 629.0Q367 650 460 650Q555 650 634.5 629.0Q714 608 771.5 564.5Q829 521 860.5 454.5Q892 388 892 297H347Q347 297 346.5 297.0Q346 297 346.0 297.0Q346 297 346 296Q346 281 354.0 268.0Q362 255 376.5 245.5Q391 236 412.5 231.0Q434 226 462 226ZM460 397Q411 397 379.0 379.5Q347 362 347 330Q347 329 347.0 328.5Q347 328 347.0 328.0Q347 328 347.5 328.0Q348 328 348 328H571Q572 328 572.0 328.5Q572 329 572 330Q572 346 563.5 358.5Q555 371 540.0 379.5Q525 388 504.5 392.5Q484 397 460 397Z" fill="#ec6f36"/><path transform="translate(3103.0,0) scale(1,-1)" d="M366 620Q366 560 366.0 499.5Q366 439 366.0 378.5Q366 318 366 257Q366 193 366.0 129.0Q366 65 366 0H20Q20 99 20.0 198.0Q20 297 20 396Q20 452 20.0 508.0Q20 564 20 620ZM365 238 419 507Q428 550 454.5 578.5Q481 607 517.0 622.0Q553 637 591.0 640.5Q629 644 661.0 637.5Q693 631 712 616L636 244Q607 268 565.5 277.0Q524 286 482.0 283.5Q440 281 408.0 269.0Q376 257 365 238Z" fill="#ec6f36"/><path transform="translate(3824.0,0) scale(1,-1)" d="M10 422Q10 479 42.5 521.0Q75 563 131.0 591.5Q187 620 258.0 634.0Q329 648 406 648Q501 648 582.5 631.0Q664 614 730 586V354Q702 375 656.5 390.0Q611 405 560.5 413.0Q510 421 465 421Q435 421 410.5 417.5Q386 414 371.5 407.0Q357 400 357 389Q357 383 361.5 380.0Q366 377 375.0 376.0Q384 375 398 375Q421 375 439.0 375.0Q457 375 479 375Q529 375 579.5 368.5Q630 362 671.5 343.0Q713 324 738.0 288.5Q763 253 763 195Q763 134 729.5 91.5Q696 49 638.5 22.5Q581 -4 509.5 -16.0Q438 -28 361 -28Q270 -28 181.5 -11.0Q93 6 30 39V283Q55 256 101.5 238.5Q148 221 202.5 212.5Q257 204 305 204Q336 204 361.0 207.5Q386 211 400.5 218.5Q415 226 415 238Q415 243 412.0 245.0Q409 247 402.5 248.0Q396 249 385 249Q370 249 354.0 249.0Q338 249 325 249Q290 249 247.5 251.5Q205 254 163.0 262.5Q121 271 86.5 289.5Q52 308 31.0 340.5Q10 373 10 422Z" fill="#ec6f36"/><path transform="translate(4597.0,0) scale(1,-1)" d="M20 0Q20 56 20.0 112.5Q20 169 20.0 225.0Q20 281 20.0 337.5Q20 394 20 451Q20 493 20.0 535.5Q20 578 20 620Q78 620 135.5 620.0Q193 620 251.0 620.0Q309 620 366 620Q366 543 366.0 465.5Q366 388 366.0 310.0Q366 232 366.0 154.5Q366 77 366 0Z" fill="#e23d7c"/><path transform="translate(4983.0,0) scale(1,-1)" d="M594 0Q594 54 594.0 107.5Q594 161 594.0 214.5Q594 268 594 321Q594 340 584.0 354.0Q574 368 557.0 377.0Q540 386 519.0 390.5Q498 395 475 395Q417 395 388.5 372.0Q360 349 360 321Q360 300 372.5 283.0Q385 266 410.5 255.5Q436 245 475 245Q517 245 550.0 260.0Q583 275 593 309L513 0Q481 -8 452.0 -11.5Q423 -15 385 -15Q308 -15 240.0 6.5Q172 28 120.5 70.0Q69 112 39.5 172.0Q10 232 10 309Q10 375 31.0 427.5Q52 480 88.5 519.0Q125 558 173.0 584.0Q221 610 275.5 622.5Q330 635 386 635Q409 635 433.0 633.0Q457 631 480.0 627.0Q503 623 523.5 616.0Q544 609 561.5 599.0Q579 589 592 576Q593 575 593.5 575.5Q594 576 594 577Q594 617 594.0 663.5Q594 710 594 750H940Q940 654 940.0 557.5Q940 461 940 365Q940 274 940.0 183.0Q940 92 940 0Z" fill="#e23d7c"/><path transform="translate(5943.0,0) scale(1,-1)" d="M594 0Q594 54 594.0 107.5Q594 161 594.0 214.5Q594 268 594 321Q594 340 584.0 354.0Q574 368 557.0 377.0Q540 386 519.0 390.5Q498 395 475 395Q417 395 388.5 372.0Q360 349 360 321Q360 300 372.5 283.0Q385 266 410.5 255.5Q436 245 475 245Q517 245 550.0 260.0Q583 275 593 309L513 0Q481 -8 452.0 -11.5Q423 -15 385 -15Q308 -15 240.0 6.5Q172 28 120.5 70.0Q69 112 39.5 172.0Q10 232 10 309Q10 375 31.0 427.5Q52 480 88.5 519.0Q125 558 173.0 584.0Q221 610 275.5 622.5Q330 635 386 635Q409 635 433.0 633.0Q457 631 480.0 627.0Q503 623 523.5 616.0Q544 609 561.5 599.0Q579 589 592 576Q593 575 593.5 575.5Q594 576 594 577Q594 617 594.0 663.5Q594 710 594 750H940Q940 654 940.0 557.5Q940 461 940 365Q940 274 940.0 183.0Q940 92 940 0Z" fill="#e23d7c"/><circle cx="1153.0" cy="-896.8" r="173.0" fill="#e23d7c"/><circle cx="4790.0" cy="-896.8" r="173.0" fill="#e23d7c"/></svg>`;
+function logoSVG(){return LOGO_SVG;}
 function swapLogos(){
  try{const q=new URLSearchParams(window.__DEMO_SEARCH__||location.search).get('logo');if(q==='a'||q==='b'){S.logo=q;save();}}catch(e){}
  const v=S.logo||'b'; // elegida por Mireia el 18-11-2026: «idd» en rosa
