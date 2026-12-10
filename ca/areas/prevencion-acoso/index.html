@@ -4483,6 +4483,16 @@ main>section,main>.view,main .view,#inicio,#experiencia,#servicios,#areas,#como,
 .dvd-cart-total{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 14px;font-weight:700}
 .dvd-cart-total b{font:800 30px/1 "Barlow Condensed",Impact,sans-serif}
 .dvd-cart-pay{width:100%;justify-content:center}
+/* DNI obligatorio en la cesta (10-12-2026) */
+.dvd-cart-dni{display:grid;gap:6px;margin:0 0 14px}
+.dvd-cart-dni label{font-weight:700;font-size:.92rem}
+.dvd-cart-dni input{width:100%;min-height:46px;padding:10px 14px;border:1.5px solid var(--dvd-ink,#191d52);border-radius:12px;background:#fff;color:var(--dvd-ink,#191d52);font:700 16px/1.2 "Atkinson Hyperlegible",Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.dvd-cart-dni input::placeholder{color:#9a9cb8;font-weight:400;letter-spacing:.04em}
+.dvd-cart-dni input:focus-visible{outline:3px solid #2d3dff;outline-offset:2px}
+.dvd-cart-dni input[aria-invalid="true"]{border-color:#c4003b;box-shadow:0 0 0 1px #c4003b}
+.dvd-cart-dni small{color:var(--muted);font-size:.8rem;line-height:1.35}
+.dvd-cart-dni-err{margin:0;color:#c4003b;font-size:.84rem;font-weight:700;line-height:1.35}
+.dvd-cart-dni-err:empty{display:none}
 .dvd-cart-req{display:inline-block;margin:14px 0 0;font-weight:700;color:var(--dvd-blue,#2d3dff);text-underline-offset:3px}
 .dvd-cart-note{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#fff6d6;font-size:.82rem;line-height:1.4;color:var(--muted)}
 .dvd-cart-empty{margin:6px 0 0;color:var(--muted)}
@@ -5681,17 +5691,34 @@ const SHOPIFY={dominio:'www.iddconsultoria.com',tienda:'grupoidd.myshopify.com',
 function shopifyCheckout(items){ // true si la cesta se puede pagar ya en Shopify (todas sus píldoras conectadas)
  return !!(SHOPIFY.tienda&&SHOPIFY.clave&&items.length&&items.every(x=>SHOPIFY.variantes[x.id]));
 }
+/* DNI obligatorio en la compra (10-12-2026, Mireia: «que pida dni como en la consultoría»). Mismas reglas que la cesta de IDD:
+   solo formato (8 números + letra, o letra + 7 números + letra), sin calcular la letra. Va en la nota del pedido (solo el DNI,
+   para la columna DNI del Excel de pedidos de Exportsy) y como atributo «DNI», igual que en iddconsultoria.com. */
+let CART_DNI='';
+const dniNorm=v=>String(v||'').toUpperCase().replace(/[\s.-]/g,'');
+const dniOk=v=>/^\d{8}[A-Z]$/.test(v)||/^[A-Z]\d{7}[A-Z]$/.test(v);
+function dniError(v){return !v?t('Indica tu DNI, NIE o NIF.','Indica el teu DNI, NIE o NIF.','Please enter your Spanish ID number (DNI, NIE or NIF).'):dniOk(v)?'':t('Revisa el documento: 8 números y la letra (por ejemplo, 12345678Z), o una letra, 7 números y una letra.','Revisa el document: 8 xifres i la lletra (per exemple, 12345678Z), o una lletra, 7 xifres i una lletra.','Please check your ID number: 8 digits and a letter (e.g. 12345678Z), or a letter, 7 digits and a letter.');}
+function dniCheck(show){ // true si se puede pagar; si no, enseña el aviso junto al campo
+ const inp=document.getElementById('dvd-cart-dni'),err=document.getElementById('dvd-cart-dni-err');
+ if(inp){CART_DNI=dniNorm(inp.value);if(inp.value!==CART_DNI)inp.value=CART_DNI;}
+ const m=dniError(CART_DNI);
+ if(inp){inp.setAttribute('aria-invalid',m&&show?'true':'false');}
+ if(err&&(show||!m))err.textContent=show?m:'';
+ if(m&&show&&inp)inp.focus();
+ return !m;
+}
 async function shopifyPay(btn,lista){
  const items=lista||cartItems();if(!shopifyCheckout(items))return;
+ if(!dniCheck(true))return;
  const txt=btn.innerHTML;btn.disabled=true;btn.setAttribute('aria-busy','true');btn.textContent=t('Abriendo el pago…','Obrint el pagament…','Opening checkout…');
  const win=window.open('','_blank'); // se abre ya (si no, el navegador lo bloquea) y se le pone la dirección del pago cuando llega
  const lang=({es:'ES',ca:'CA',en:'EN'})[LANG()]||'ES';
- const q='mutation($l:[CartLineInput!]!) @inContext(country: ES, language: '+lang+') { cartCreate(input:{lines:$l}) { cart { checkoutUrl } userErrors { message } } }';
+ const q='mutation($l:[CartLineInput!]!,$n:String,$a:[AttributeInput!]) @inContext(country: ES, language: '+lang+') { cartCreate(input:{lines:$l,note:$n,attributes:$a}) { cart { checkoutUrl } userErrors { message } } }';
  let url='';
  try{
   const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),15000);
   const r=await fetch(`https://${SHOPIFY.tienda}/api/2025-01/graphql.json`,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json','X-Shopify-Storefront-Access-Token':SHOPIFY.clave},
-   body:JSON.stringify({query:q,variables:{l:items.map(x=>({merchandiseId:'gid://shopify/ProductVariant/'+SHOPIFY.variantes[x.id],quantity:x.qty}))}})});
+   body:JSON.stringify({query:q,variables:{l:items.map(x=>({merchandiseId:'gid://shopify/ProductVariant/'+SHOPIFY.variantes[x.id],quantity:x.qty})),n:CART_DNI,a:[{key:'DNI',value:CART_DNI}]}})});
   clearTimeout(tm);const j=await r.json();url=j&&j.data&&j.data.cartCreate&&j.data.cartCreate.cart&&j.data.cartCreate.cart.checkoutUrl||'';
  }catch(err){url='';}
  btn.disabled=false;btn.removeAttribute('aria-busy');btn.innerHTML=txt;
@@ -5762,8 +5789,8 @@ function cartUI(){
  document.body.append(btn,dlg,det);
  btn.addEventListener('click',e=>{e.stopPropagation();openCart();});
  document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-pill-buy]');if(b){e.preventDefault();e.stopPropagation();addPill(b.dataset.pillBuy,true);return;}
-  const nb=e.target.closest('[data-pill-now]');if(nb){e.preventDefault();e.stopPropagation();const l=[{id:nb.dataset.pillNow,qty:1}];if(shopifyCheckout(l))shopifyPay(nb,l);else addPill(nb.dataset.pillNow,true);return;}
+  const b=e.target.closest('[data-pill-buy]');if(b){e.preventDefault();e.stopPropagation();const bd=b.closest('dialog');if(bd&&bd.open)bd.close();addPill(b.dataset.pillBuy,true);return;}
+  const nb=e.target.closest('[data-pill-now]');if(nb){e.preventDefault();e.stopPropagation();const id=nb.dataset.pillNow;const pd=nb.closest('dialog');if(pd&&pd.open)pd.close();if(!cartItems().some(x=>x.id===id))addPill(id,true);else openCart();setTimeout(()=>{const i=document.getElementById('dvd-cart-dni');if(i&&!dniOk(CART_DNI))i.focus();},60);return;} // 10-12-2026: abre la cesta para pedir el DNI
   const d=e.target.closest('[data-pill-detail]');if(d){e.preventDefault();e.stopPropagation();openPill(d.dataset.pillDetail);return;}
   // 02-12-2026: toda la tarjeta abre la ficha (salvo sus botones); con teclado sigue estando «Ver ficha»
   const card=e.target.closest('#pildoras .dvd-pill:not(.dvd-pill-pack)');
@@ -5775,6 +5802,9 @@ function cartUI(){
   if(e.target.closest('[data-cart-close]')){e.stopPropagation();dlg.close();return;}
   if(e.target.closest('[data-pill-close]')){e.stopPropagation();det.close();return;}
  },true);
+ dlg.addEventListener('input',e=>{if(e.target.id==='dvd-cart-dni'){CART_DNI=dniNorm(e.target.value);const er=document.getElementById('dvd-cart-dni-err');if(er&&er.textContent&&!dniError(CART_DNI)){er.textContent='';e.target.setAttribute('aria-invalid','false');}}});
+ dlg.addEventListener('focusout',e=>{if(e.target.id==='dvd-cart-dni'&&e.target.value)dniCheck(true);});
+ dlg.addEventListener('keydown',e=>{if(e.target.id==='dvd-cart-dni'&&e.key==='Enter'){e.preventDefault();const b=dlg.querySelector('[data-cart-checkout]');if(b)b.click();}});
  [dlg,det].forEach(x=>{let down=null;x.addEventListener('mousedown',e=>{down=e.target;});x.addEventListener('click',e=>{if(e.target===x&&down===x)x.close();down=null;});});
  renderCart();placeCart();[300,1200].forEach(ms=>setTimeout(placeCart,ms));addEventListener('resize',placeCart);
 }
@@ -5819,7 +5849,8 @@ function renderCart(){
  const req=contactLink('tipo=pildoras&origen=catalogo');
  dlg.innerHTML=`<div class="dvd-cart-in"><div class="dvd-cart-top"><h2 id="dvd-cart-title">${t('Tu cesta','La teva cistella','Your basket')}</h2><button type="button" class="dvd-dlg-x" data-cart-close aria-label="${t('Cerrar','Tancar','Close')}">×</button></div>
   ${items.length?`<ul class="dvd-cart-lines">${lines}</ul><p class="dvd-cart-total"><span>${t('Total','Total','Total')}</span><b>${eur(cartTotal())}</b></p>
-  ${shopifyCheckout(items)?`<button type="button" class="primary-action dvd-cart-pay is-live" data-cart-checkout>${t('Finalizar compra','Finalitzar la compra','Checkout')} <span aria-hidden="true">→</span></button>`:`<button type="button" class="primary-action dvd-cart-pay" disabled>${t('Finalizar compra (próximamente)','Finalitzar la compra (properament)','Checkout (coming soon)')}</button>`}
+  ${shopifyCheckout(items)?`<div class="dvd-cart-dni"><label for="dvd-cart-dni">${t('DNI, NIE o NIF','DNI, NIE o NIF','Spanish ID number (DNI, NIE or NIF)')} <span aria-hidden="true">*</span></label><input id="dvd-cart-dni" type="text" value="${CART_DNI}" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" required aria-required="true" aria-describedby="dvd-cart-dni-help dvd-cart-dni-err" placeholder="12345678Z"><small id="dvd-cart-dni-help">${t('Obligatorio para darte de alta en el Aula Virtual.','Obligatori per donar-te d’alta a l’Aula Virtual.','Required to register you in the Virtual Classroom.')}</small><p class="dvd-cart-dni-err" id="dvd-cart-dni-err" role="alert"></p></div>
+  <button type="button" class="primary-action dvd-cart-pay is-live" data-cart-checkout>${t('Finalizar compra','Finalitzar la compra','Checkout')} <span aria-hidden="true">→</span></button>`:`<button type="button" class="primary-action dvd-cart-pay" disabled>${t('Finalizar compra (próximamente)','Finalitzar la compra (properament)','Checkout (coming soon)')}</button>`}
   <a class="dvd-cart-req" href="${req}">${t('O pídelas ahora con el formulario →','O demana-les ara amb el formulari →','Or request them now using the form →')}</a>
   ${shopifyCheckout(items)?`<p class="dvd-cart-note">${LANG()==='es'?'':t('','Avís: el contingut de les píndoles és només en castellà.','Please note: the course content is in Spanish only.')+' '}${t('El pago se hace de forma segura en la tienda online de IDD Consultoría (Shopify).','El pagament es fa de manera segura a la botiga en línia d’IDD Consultoría (Shopify).','Payment is made securely in the IDD Consultoría online store (Shopify).')} ${t('Recibirás las credenciales del Aula Virtual en 24-48 h.','Rebràs les credencials de l’Aula Virtual en 24-48 h.','You will receive your Virtual Classroom login details within 24-48 h.')}</p>`:`<p class="dvd-cart-note">${t('Cesta de demostración: el pago todavía no está conectado. No se realizará ningún cargo.','Cistella de demostració: el pagament encara no està connectat. No es farà cap càrrec.','Demo basket: payment is not connected yet. You will not be charged.')}</p>`}`
   :`<p class="dvd-cart-empty">${t('Tu cesta está vacía.','La teva cistella és buida.','Your basket is empty.')}</p><a class="dvd-cart-req" href="/#pildoras" data-cart-close>${t('Ver el catálogo →','Veure el catàleg →','See the catalogue →')}</a>`}</div>`;
