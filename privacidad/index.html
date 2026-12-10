@@ -4663,6 +4663,55 @@ html{scroll-padding-top:calc(var(--head-h,72px) + 56px)}
 /* 10-12-2026: logo nuevo (Climate Crisis, ≈5,6:1). Es mucho más ancho y bajo que el anterior:
    en el menú lateral ocupa todo el ancho útil para que no quede diminuto */
 .page-sidebar .brand-lockup .dvd-logo-box,.sidebar .brand .dvd-logo-box{width:152px;min-width:152px;max-width:152px}
+/* 10-12-2026 (Mireia): «También puedes empezar por una situación concreta» con la estética de la marca.
+   Antes: etiqueta gris en mayúsculas, franja de recuadros pastel y flechas ↗. Ahora: título en Barlow Condensed
+   sin mayúsculas, tarjetas sueltas de colores de marca con borde y sombra de tinta (como las de las áreas)
+   y, en lugar de la flecha, el punto rosa con aro crema del logo. */
+.welcome .starter-label{font-family:"Barlow Condensed","Roboto Condensed","Arial Narrow",sans-serif!important;font-weight:800!important;
+ font-size:clamp(22px,1.9vw,28px)!important;line-height:1.1!important;letter-spacing:0!important;text-transform:none!important;color:var(--dvd-ink,#161729)!important;margin:26px 0 14px!important}
+.welcome .starter-grid{gap:14px!important;border:0!important;background:none!important}
+.welcome .starter-grid a{border:2px solid var(--dvd-ink,#161729)!important;border-radius:18px!important;box-shadow:4px 4px 0 var(--dvd-ink,#161729)!important;
+ min-height:132px!important;padding:18px 56px 18px 18px!important;align-content:start!important;gap:6px!important;color:var(--dvd-ink,#161729)!important}
+.welcome .starter-grid a:nth-child(1){background:#ffd60a!important}
+.welcome .starter-grid a:nth-child(2){background:#a98bff!important}
+.welcome .starter-grid a:nth-child(3){background:#5ee0c0!important}
+.welcome .starter-grid a:nth-child(4){background:#ec6f36!important}
+.welcome .starter-grid a span{font-family:"Barlow Condensed","Roboto Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:clamp(22px,1.7vw,26px);line-height:1.02}
+.welcome .starter-grid a small{font-size:.84rem!important;color:var(--dvd-ink,#161729)!important;opacity:.82;line-height:1.35}
+.welcome .starter-grid a b{font-size:0!important;width:22px;height:22px;border-radius:50%;background:#e23d7c;box-shadow:0 0 0 4px #fffaf2;
+ top:auto!important;bottom:16px;right:16px!important;transform:none!important;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.welcome .starter-grid a:hover,.welcome .starter-grid a:focus-visible{color:var(--dvd-ink,#161729)!important;box-shadow:7px 7px 0 #e23d7c!important}
+.welcome .starter-grid a:hover small,.welcome .starter-grid a:focus-visible small{color:var(--dvd-ink,#161729)!important}
+.welcome .starter-grid a:nth-child(1):hover,.welcome .starter-grid a:nth-child(1):focus-visible{background:#ffd60a!important}
+.welcome .starter-grid a:nth-child(2):hover,.welcome .starter-grid a:nth-child(2):focus-visible{background:#a98bff!important}
+.welcome .starter-grid a:nth-child(3):hover,.welcome .starter-grid a:nth-child(3):focus-visible{background:#5ee0c0!important}
+.welcome .starter-grid a:nth-child(4):hover,.welcome .starter-grid a:nth-child(4):focus-visible{background:#ec6f36!important}
+.welcome .starter-grid a:hover b,.welcome .starter-grid a:focus-visible b{transform:scale(1.3)!important}
+@media (max-width:1100px){.welcome .starter-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (max-width:520px){.welcome .starter-grid{grid-template-columns:1fr!important}.welcome .starter-grid a{min-height:96px!important}}
+@media (prefers-reduced-motion:reduce){.welcome .starter-grid a b{transition:none}}
+/* 10-12-2026 (repaso estético, Mireia): mismas reglas que «situación concreta» en el resto de la web.
+   1) Etiquetas pequeñas grises en mayúsculas → Barlow Condensed sin mayúsculas, en tinta. */
+.dvd-que-clients-title,.dvd-index-label{font-family:"Barlow Condensed","Roboto Condensed","Arial Narrow",sans-serif!important;font-weight:800!important;
+ font-size:clamp(20px,1.6vw,24px)!important;line-height:1.1!important;letter-spacing:0!important;text-transform:none!important;color:var(--dvd-ink,#161729)!important}
+/* 2) Las etiquetas negras (pastillas) nunca se estiran a todo el ancho */
+p.overline{width:fit-content!important;max-width:100%}
+/* 3) «¿Cómo os podemos ayudar?»: los cinco formatos con colores de marca (como las áreas) y el punto rosa del logo en vez de «→» */
+.format-switch{gap:14px!important}
+.format-switch a{border-radius:18px!important;color:var(--dvd-ink,#161729)!important;padding-bottom:46px!important}
+.format-switch a:nth-child(1){background:#ffd60a!important}
+.format-switch a:nth-child(2){background:#a98bff!important}
+.format-switch a:nth-child(3){background:#5ee0c0!important}
+.format-switch a:nth-child(4){background:#ec6f36!important}
+.format-switch a:nth-child(5){background:#ff4fa3!important}
+.format-switch a span{color:var(--dvd-ink,#161729)!important;opacity:.85;font-weight:700}
+.format-switch a small{font-size:0!important;position:absolute;right:16px;bottom:16px;width:22px;height:22px;border-radius:50%;background:#e23d7c;
+ box-shadow:0 0 0 4px #fffaf2;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.format-switch a:nth-child(5) small{background:#161729}
+.format-switch a:hover small,.format-switch a:focus-visible small{transform:scale(1.3)}
+.format-switch a:hover,.format-switch a:focus-visible{color:var(--dvd-ink,#161729)!important}
+@media (prefers-reduced-motion:reduce){.format-switch a small{transition:none}}
+.format-switch a>span{font-size:.8rem!important}
 </style><script data-dvd-publicable="">(function(){
 /* Navegación de la versión publicable: direcciones reales por idioma (/, /ca/, /en/) en lugar de la carcasa de la demo */
 var L=document.documentElement.lang||'es';
