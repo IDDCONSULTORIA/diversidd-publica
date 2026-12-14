@@ -4715,6 +4715,35 @@ p.overline{width:fit-content!important;max-width:100%}
 /* 10-12-2026 (Mireia, antispam): aviso encima del formulario de contacto. Color fijo en tinta (en IDD una regla lo dejaba en blanco) */
 .contact-form .dvd-form-aviso{margin:6px 0 18px;padding:14px 16px;border:2px solid var(--dvd-ink,#161729);border-radius:14px;background:#fff6c2;
  color:#161729!important;font-size:.92rem;line-height:1.45;font-weight:600;box-shadow:3px 3px 0 var(--dvd-ink,#161729)}
+/* ===== NAVIDAD v2 (14-12-2026, Mireia). Solo con html.dvd-fiestas (1-12 a 6-1, lo pone guias.js) ===== */
+html.dvd-fiestas #inicio{position:relative}
+html.dvd-fiestas #inicio>.conversation{position:relative;z-index:1}
+/* el círculo amarillo pasa a ser una bola de Navidad: brillo, casquillo dorado y cordón */
+html.dvd-fiestas .dvd-burst{border:3px solid #161729;background:radial-gradient(ellipse 13% 8% at 30% 24%,rgba(255,255,255,.75) 0 98%,transparent 100%),radial-gradient(circle at 36% 32%,#ffe55c 0,#ffd60a 45%,#f5b800 100%)}
+html.dvd-fiestas .dvd-burst::before{content:"";position:absolute;left:50%;top:-7%;width:17%;height:9%;transform:translateX(-50%);border:3px solid #161729;border-radius:6px 6px 3px 3px;
+ background:repeating-linear-gradient(90deg,#d9a400 0 6px,#f7cf3d 6px 12px)}
+html.dvd-fiestas .dvd-burst::after{content:"";position:absolute;left:50%;bottom:calc(100% + 6%);width:3px;height:60vh;transform:translateX(-50%);background:#161729}
+/* guirnalda */
+.dvd-guirnalda{position:absolute;left:0;right:0;top:0;height:56px;pointer-events:none;z-index:2}
+.dvd-guirnalda svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dvd-luz{position:absolute;width:12px;height:18px;margin-left:-6px;margin-top:2px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--c);border:2px solid #161729;
+ box-shadow:0 0 10px 2px var(--c);animation:dvd-luz 1.8s ease-in-out infinite}
+.dvd-luz::before{content:"";position:absolute;left:50%;top:-6px;width:8px;height:6px;transform:translateX(-50%);background:#161729;border-radius:2px}
+@keyframes dvd-luz{0%,100%{box-shadow:0 0 12px 3px var(--c);filter:brightness(1.08)}50%{box-shadow:0 0 0 0 transparent;filter:brightness(.72)}}
+/* nieve */
+.dvd-nieve{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.dvd-nieve span{position:absolute;top:-30px;display:block;opacity:.95;animation-name:dvd-cae,dvd-gira;animation-timing-function:linear,ease-in-out;animation-iteration-count:infinite,infinite}
+.dvd-nieve svg{display:block;width:100%;height:100%;overflow:visible}
+@keyframes dvd-cae{0%{transform:translate(0,-30px)}50%{transform:translate(var(--dx),50vh)}100%{transform:translate(0,110vh)}}
+@keyframes dvd-gira{0%,100%{rotate:-25deg}50%{rotate:25deg}}
+/* acebo en la cesta, como en iddconsultoria.com */
+.dvd-cart-btn{overflow:visible}
+.dvd-cart-btn .dvd-acebo{position:absolute;top:-14px;left:-10px;width:42px;height:27px;pointer-events:none;transform:rotate(-18deg);filter:drop-shadow(0 2px 2px rgba(22,23,41,.25))}
+.dvd-acebo__hoja{fill:#2f7a4b;stroke:#161729;stroke-width:1.1}
+.dvd-acebo__baya{fill:#d7263d;stroke:#161729;stroke-width:.9}
+@media (prefers-reduced-motion:reduce){.dvd-nieve{display:none}.dvd-luz{animation:none}}
+html.characters-paused .dvd-nieve span,html.characters-paused .dvd-luz{animation-play-state:paused}
+@media (max-width:1100px){html.dvd-fiestas #inicio .welcome{padding-top:78px!important}html.dvd-fiestas .dvd-burst::after{display:none}}
 </style><script data-dvd-publicable="">(function(){
 /* Navegación de la versión publicable: direcciones reales por idioma (/, /ca/, /en/) en lugar de la carcasa de la demo */
 var L=document.documentElement.lang||'es';
@@ -5575,7 +5604,9 @@ function artwork(id){
 }
 function onScroll(fn){let q=false;addEventListener('scroll',()=>{if(q)return;q=true;setTimeout(()=>{q=false;fn();},90);},{passive:true});}
 function visibleShare(node){if(!node)return 0;const r=node.getBoundingClientRect();const h=Math.min(r.bottom,innerHeight)-Math.max(r.top,0);return h>0?h/Math.min(innerHeight,r.height||1):0;}
-function greeting(){const h=new Date().getHours();return h<6?t('¡Hola','Hola','Hello'):h<14?t('¡Buenos días','Bon dia','Good morning'):h<21?t('¡Buenas tardes','Bona tarda','Good afternoon'):t('¡Buenas noches','Bona nit','Good evening');}
+// 14-12-2026 (Mireia): Navidad, solo del 1 de diciembre al 6 de enero (se apaga sola)
+const FIESTAS=(()=>{const d=new Date(),m=d.getMonth();return m===11||(m===0&&d.getDate()<=6);})();
+function greeting(){if(FIESTAS)return t('¡Felices fiestas','Bones festes','Happy holidays');const h=new Date().getHours();return h<6?t('¡Hola','Hola','Hello'):h<14?t('¡Buenos días','Bon dia','Good morning'):h<21?t('¡Buenas tardes','Bona tarda','Good afternoon'):t('¡Buenas noches','Bona nit','Good evening');}
 function nextArea(){return ORDER.find(id=>!S.visited.includes(id));}
 function areaHref(id){return '/areas/'+AREAS[id].slug+'/';}
 function contactLink(q){return '/contacto/?'+q}
@@ -6544,6 +6575,51 @@ function swapLogos(){
 }
 
 
+/* ================= NAVIDAD (v2, 14-12-2026, Mireia: «que dé vibes navideñas») =================
+   El círculo amarillo de la portada pasa a ser una bola de Navidad colgada de una guirnalda de luces,
+   caen copos de nieve dibujados como los personajes, tres llevan gorro de Papá Noel, dos regalos,
+   acebo en la cesta y Gala felicita las fiestas. Todo decorativo (aria-hidden) y quieto con «reducir movimiento». */
+const N_INK='#161729';
+const GORRO=`<path d="M-108 -6C-104 -118 -24 -206 104 -176C72 -150 62 -92 100 -6Z" fill="#d7263d" stroke="${N_INK}" stroke-width="10" stroke-linejoin="round"/><path d="M-70 -40C-60 -100 -20 -150 40 -164" fill="none" stroke="#ff6b7d" stroke-width="12" stroke-linecap="round"/><circle cx="110" cy="-176" r="32" fill="#fff" stroke="${N_INK}" stroke-width="10"/><path d="M-128 -36C-90 -52 -40 -44 0 -50C40 -44 90 -54 128 -38C136 -20 134 4 126 22C90 8 40 16 0 12C-40 16 -90 6 -126 22C-136 4 -136 -20 -128 -36Z" fill="#fff" stroke="${N_INK}" stroke-width="10" stroke-linejoin="round"/>`;
+const REGALO=(c,l)=>`<rect x="-74" y="-116" width="148" height="116" rx="10" fill="${c}" stroke="${N_INK}" stroke-width="9"/><rect x="-86" y="-146" width="172" height="38" rx="10" fill="${c}" stroke="${N_INK}" stroke-width="9"/><rect x="-14" y="-146" width="28" height="146" fill="${l}" stroke="${N_INK}" stroke-width="7"/><path d="M0 -148C-34 -204 -92 -184 -64 -152C-50 -140 -18 -142 0 -148ZM0 -148C34 -204 92 -184 64 -152C50 -140 18 -142 0 -148Z" fill="${l}" stroke="${N_INK}" stroke-width="8" stroke-linejoin="round"/><circle cx="0" cy="-148" r="13" fill="${l}" stroke="${N_INK}" stroke-width="7"/>`;
+const COMPLEMENTOS={
+ liderazgo:`<g transform="translate(446 92) rotate(-8) scale(1.02)">${GORRO}</g>`,
+ sesgos:`<g transform="translate(416 250) rotate(14) scale(.76)">${GORRO}</g>`,
+ administracion:`<g transform="translate(490 104) rotate(-10) scale(.92)">${GORRO}</g>`,
+ comunicacion:`<g transform="translate(792 730) rotate(-4)">${REGALO('#d7263d','#ffd60a')}</g>`,
+ guia:`<g transform="translate(214 642) rotate(6) scale(.8)">${REGALO('#2f7a4b','#d7263d')}</g>`
+};
+function complementos(){
+ document.querySelectorAll('.native-actor').forEach(a=>{
+  const c=COMPLEMENTOS[a.dataset.character],g=a.querySelector('.rig-main');
+  if(!c||!g||g.querySelector('.dvd-fiesta'))return;
+  g.insertAdjacentHTML('beforeend',`<g class="dvd-fiesta">${c}</g>`);
+ });
+}
+const COPO=`<svg viewBox="-12 -12 24 24" aria-hidden="true" focusable="false"><g stroke-linecap="round"><path d="M0-10V10M-8.7-5 8.7 5M-8.7 5 8.7-5M0-10l-3-3M0-10l3-3M0 10l-3 3M0 10l3 3" transform="scale(.9)" stroke="${N_INK}" stroke-width="4.2" fill="none"/><path d="M0-10V10M-8.7-5 8.7 5M-8.7 5 8.7-5M0-10l-3-3M0-10l3-3M0 10l-3 3M0 10l3 3" transform="scale(.9)" stroke="#fff" stroke-width="2" fill="none"/></g></svg>`;
+function fiestas(){
+ if(!FIESTAS)return;
+ document.documentElement.classList.add('dvd-fiestas');
+ complementos();[600,1500,3000].forEach(ms=>setTimeout(complementos,ms)); // Gala y otros se pintan más tarde
+ const acebo=()=>{const c=document.querySelector('.dvd-cart-btn');if(c&&!c.querySelector('.dvd-acebo'))c.insertAdjacentHTML('beforeend','<svg class="dvd-acebo" viewBox="0 0 40 26" aria-hidden="true" focusable="false"><path class="dvd-acebo__hoja" d="M20 14 C14 6 6 4 1 6 C4 8 3 10 6 11 C5 13 7 15 9 14 C10 16 13 17 14 15 C16 16 18 15 20 14Z"/><path class="dvd-acebo__hoja" d="M20 14 C26 6 34 4 39 6 C36 8 37 10 34 11 C35 13 33 15 31 14 C30 16 27 17 26 15 C24 16 22 15 20 14Z"/><circle class="dvd-acebo__baya" cx="17" cy="15" r="3.2"/><circle class="dvd-acebo__baya" cx="23" cy="15" r="3.2"/><circle class="dvd-acebo__baya" cx="20" cy="19.5" r="3.2"/></svg>');};
+ acebo();[600,1500,3000].forEach(ms=>setTimeout(acebo,ms)); // como en iddconsultoria.com
+ const hero=document.querySelector('#inicio');if(!hero||hero.querySelector('.dvd-nieve'))return;
+ // nieve
+ const box=document.createElement('div');box.className='dvd-nieve';box.setAttribute('aria-hidden','true');
+ const n=matchMedia('(max-width:700px)').matches?10:18;
+ for(let i=0;i<n;i++){const s=document.createElement('span');const z=14+((i*7)%11);
+  s.style.cssText=`left:${(i*41+7)%100}%;width:${z}px;height:${z}px;animation-duration:${13+(i*13)%10}s,${5+(i*7)%5}s;animation-delay:-${(i*11)%19}s,-${i%5}s;--dx:${((i*29)%50)-25}px`;
+  s.innerHTML=COPO;box.append(s);}
+ hero.prepend(box);
+ // guirnalda de luces (dos caídas) arriba de la portada
+ const conv=hero.querySelector('.conversation')||hero;
+ const cols=['#d7263d','#ffd60a','#2f7a4b','#2d3dff','#e23d7c','#5ee0c0'];
+ const yq=(t)=>(1-t)*(1-t)*6+2*t*(1-t)*70+t*t*6; // curva de cada caída, en px (alto 56)
+ let bulbs='';let k=0;
+ [0,50].forEach(x0=>{for(let j=1;j<10;j++){const t=j/10;bulbs+=`<i class="dvd-luz" style="left:${(x0+t*50).toFixed(2)}%;top:${yq(t).toFixed(1)}px;--c:${cols[k%cols.length]};animation-delay:-${(k*0.37%1.8).toFixed(2)}s"></i>`;k++;}});
+ conv.insertAdjacentHTML('afterbegin',`<div class="dvd-guirnalda" aria-hidden="true"><svg viewBox="0 0 100 56" preserveAspectRatio="none"><path d="M0 6Q25 70 50 6Q75 70 100 6" fill="none" stroke="${N_INK}" stroke-width="2.4" vector-effect="non-scaling-stroke"/></svg>${bulbs}</div>`);
+}
+
 /* ---------- tazas: cada personaje sentado encima de la suya (se identifican por el color, igual en los 3 idiomas) ---------- */
 const CUPS={'#dfcc74':'acoso','#7d9ed2':'sesgos','#d28bb8':'comunicacion','#8bbb68':'liderazgo'};
 function cups(){
@@ -6762,7 +6838,7 @@ function serviceFAQ(){
 function init(){
  if(Object.keys(allRigs()).length<8)return;
  document.querySelectorAll('.companion-heading').forEach(b=>{const t=b.querySelector('.chapter-text');if(t)b.before(...t.childNodes);b.remove();});
- copyTweaks();[500,1500].forEach(ms=>setTimeout(copyTweaks,ms));swapLogos();menuIcon();[400,1500].forEach(ms=>setTimeout(menuIcon,ms));swapSpiral();[300,1000,2500].forEach(ms=>setTimeout(swapSpiral,ms));languageNames();shareButton();watchBrand();scrollMemory();homeMore();diversiddCast();homeTrailer();[300,900,2000,4000].forEach(ms=>setTimeout(homeTrailer,ms));pillCatalog();catalogNav();menuOrder();[400,1200,3000].forEach(ms=>setTimeout(()=>{catalogNav();menuOrder();},ms));cartUI();setTimeout(cartToForm,700);poster();buildGuide();
+ copyTweaks();[500,1500].forEach(ms=>setTimeout(copyTweaks,ms));swapLogos();fiestas();menuIcon();[400,1500].forEach(ms=>setTimeout(menuIcon,ms));swapSpiral();[300,1000,2500].forEach(ms=>setTimeout(swapSpiral,ms));languageNames();shareButton();watchBrand();scrollMemory();homeMore();diversiddCast();homeTrailer();[300,900,2000,4000].forEach(ms=>setTimeout(homeTrailer,ms));pillCatalog();catalogNav();menuOrder();[400,1200,3000].forEach(ms=>setTimeout(()=>{catalogNav();menuOrder();},ms));cartUI();setTimeout(cartToForm,700);poster();buildGuide();
  const script=buildScript();
  if(script.area){if(!S.visited.includes(script.area))S.visited.push(script.area);S.chosen=script.area;save();renderTrail();}
  S.views++;save();G.root.classList.toggle('is-calm',calm());
