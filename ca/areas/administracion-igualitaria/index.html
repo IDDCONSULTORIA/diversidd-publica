@@ -6511,12 +6511,15 @@ function antiBots(f){
  if(f.dataset.dvdAntibots)return;f.dataset.dvdAntibots='1';
  const hp=f.querySelector('[name="website"]');
  if(hp){hp.setAttribute('autocomplete','off');hp.tabIndex=-1;const w=hp.closest('.hp-field');if(w){w.setAttribute('aria-hidden','true');w.style.cssText='position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important';}}
- let t0=0;const start=()=>{if(!t0)t0=Date.now();};
- f.addEventListener('focusin',start);f.addEventListener('pointerdown',start);
+ // 21-12-2026 (Mireia, siguen llegando envíos basura): como en iddconsultoria.com, solo cuenta una interacción REAL
+ // (isTrusted: ratón, dedo o teclado dentro del formulario), el envío tiene que venir de la persona (no de un script)
+ // y la página tiene que llevar abierta al menos 3 s. Se mantienen el campo trampa y los 5 s desde que se empieza.
+ let t0=0;const start=e=>{if(e.isTrusted&&!t0)t0=Date.now();};
+ ['pointerdown','touchstart','keydown'].forEach(ev=>f.addEventListener(ev,start,{passive:true}));
  document.addEventListener('submit',e=>{
   if(e.target!==f||!f.checkValidity())return; // los campos que faltan los sigue marcando la web
-  const rapido=!t0||Date.now()-t0<5000;
-  if(!(hp&&hp.value)&&!rapido)return; // persona: sigue el envío normal
+  const rapido=!t0||Date.now()-t0<5000||performance.now()<3000;
+  if(!(hp&&hp.value)&&!rapido&&e.isTrusted)return; // persona: sigue el envío normal
   e.preventDefault();e.stopImmediatePropagation();
   const st=f.querySelector('[data-contact-status]');
   if(st){st.dataset.dvdState='ok';st.textContent=t('Solicitud enviada. La hemos recibido y te responderemos en breve.','Sol·licitud enviada. L’hem rebuda i et respondrem aviat.','Request sent. We have received it and will reply shortly.');}
