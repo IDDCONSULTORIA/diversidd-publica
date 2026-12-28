@@ -4745,6 +4745,46 @@ html.dvd-fiestas .dvd-burst::after{content:"";position:absolute;left:50%;bottom:
 @media (prefers-reduced-motion:reduce){.dvd-nieve{display:none}.dvd-luz{animation:none}}
 html.characters-paused .dvd-nieve span,html.characters-paused .dvd-luz{animation-play-state:paused}
 @media (max-width:1100px){html.dvd-fiestas #inicio .welcome{padding-top:78px!important}html.dvd-fiestas .dvd-burst::after{display:none}}
+
+/* ---------- GUÍAS (artículos) · 28-12-2026 ---------- */
+.dvd-articulo .narrative-hero h1{font-size:clamp(40px,4.6vw,70px)!important}
+.dvd-articulo .dvd-art-sec>p,.dvd-articulo .dvd-art-lista,.dvd-articulo .dvd-art-pasos,.dvd-articulo .dvd-art-fuentes{max-width:760px}
+.dvd-articulo .dvd-art-sec>p:not(.eyebrow){margin:18px 0;font-size:1.08rem;line-height:1.6}
+.dvd-articulo .dvd-art-sec h2{max-width:900px;margin:18px 0 8px}
+.dvd-art-respuesta{max-width:900px;padding:30px 34px;background:#fff;border:2px solid var(--dvd-ink);border-radius:18px;box-shadow:6px 6px 0 var(--p-yellow)}
+.dvd-art-corta{margin:18px 0 0;font-size:clamp(1.12rem,1.5vw,1.32rem);line-height:1.55;color:var(--dvd-ink)}
+.dvd-art-fecha{margin:16px 0 0;font-size:.95rem;color:#55566b}
+.dvd-art-lista,.dvd-art-pasos,.dvd-art-fuentes{list-style:none;margin:18px 0;padding:0;display:grid;gap:14px}
+.dvd-art-lista li{position:relative;padding-left:30px;line-height:1.55;font-size:1.05rem}
+.dvd-art-lista li::before{content:"";position:absolute;left:0;top:.42em;width:14px;height:14px;border-radius:50%;background:var(--p-pink);border:2px solid var(--dvd-ink)}
+.dvd-art-lista strong::after{content:":"}
+.dvd-art-pasos{counter-reset:paso}
+.dvd-art-pasos li{counter-increment:paso;display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start}
+.dvd-art-pasos li::before{content:counter(paso);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--p-yellow);border:2px solid var(--dvd-ink);font-weight:700;color:var(--dvd-ink)}
+.dvd-art-pasos p{margin:0;padding-top:8px;font-size:1.05rem;line-height:1.55}
+.dvd-art-tabla{width:100%;max-width:1040px;margin:26px 0 8px;border-collapse:separate;border-spacing:0;background:#fff;border:2px solid var(--dvd-ink);border-radius:16px;overflow:hidden;font-size:1.02rem;line-height:1.5;text-align:left}
+.dvd-art-tabla th,.dvd-art-tabla td{padding:16px 18px;vertical-align:top}
+.dvd-art-tabla thead th{background:var(--dvd-ink);color:#fff;font-weight:700}
+.dvd-art-tabla tbody tr+tr>*{border-top:1px solid #16172933}
+.dvd-art-tabla tbody th{width:20%;font-weight:700;color:var(--dvd-ink)}
+.dvd-art-tabla td:last-child{width:32%;font-size:.95rem;color:#4a4b60}
+.dvd-art-fuentes{gap:0}
+.dvd-art-fuentes a{display:block;padding:12px 0;border-bottom:1px solid #16172926;color:var(--dvd-ink);text-decoration:underline;text-underline-offset:3px;line-height:1.45}
+.dvd-art-aviso a{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:22px 26px;background:#fff;border:2px solid var(--dvd-ink);border-radius:18px;box-shadow:5px 5px 0 var(--p-pink);color:var(--dvd-ink);text-decoration:none;transition:transform .18s ease,box-shadow .18s ease}
+.dvd-art-aviso a:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--p-yellow)}
+.dvd-art-aviso strong{flex:1 1 320px;font-size:1.2rem;line-height:1.35}
+.dvd-art-tag{padding:.3em .8em;border-radius:999px;background:var(--p-yellow);border:2px solid var(--dvd-ink);font-weight:700;font-size:.92rem}
+.dvd-art-ir{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+@media (max-width:760px){
+ .dvd-art-respuesta{padding:24px 20px}
+ .dvd-art-tabla,.dvd-art-tabla tbody,.dvd-art-tabla tr,.dvd-art-tabla th,.dvd-art-tabla td{display:block;width:auto!important}
+ .dvd-art-tabla thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .dvd-art-tabla tbody tr{padding:18px}
+ .dvd-art-tabla tbody tr+tr{border-top:2px solid var(--dvd-ink)}
+ .dvd-art-tabla tbody tr+tr>*{border-top:0}
+ .dvd-art-tabla th,.dvd-art-tabla td{padding:0 0 8px}
+ .dvd-art-tabla tbody th{font-size:1.12rem}
+}
 </style><script data-dvd-publicable="">(function(){
 /* Navegación de la versión publicable: direcciones reales por idioma (/, /ca/, /en/) en lugar de la carcasa de la demo */
 var L=document.documentElement.lang||'es';
@@ -6115,6 +6155,7 @@ function buildScript(){
  if(path.includes('/diversidd'))return simple('igualdad','pg:diversidd',['Esto es Diversidd: ocho áreas y un equipo que se activa según lo que necesitéis.','Això és Diversidd: vuit àrees i un equip que s’activa segons el que necessiteu.','This is Diversidd: eight areas and a team that steps in according to what you need.']);
  if(path.includes('/como-trabajamos'))return simple('discapacidad','pg:como',['Te enseño el camino completo, paso a paso.','T’ensenyo el camí complet, pas a pas.','Let me show you the whole path, step by step.']);
  if(path.includes('/preguntas-frecuentes'))return simple('comunicacion','pg:faq',['Abre las preguntas que te interesen. Si falta la tuya, nos la haces directamente.','Obre les preguntes que t’interessin. Si hi falta la teva, ens la fas directament.','Open the questions you are interested in. If yours is missing, just ask us.'],[{label:['Preguntar →','Preguntar →','Ask us →'],href:contactLink('tipo=orientacion&origen=orientacion')}]);
+ if(path.includes('/guias/protocolo-acoso'))return simple('acoso','pg:guia-acoso',['Aquí tienes lo que pide la ley, paso a paso. Si prefieres que lo miremos contigo, escríbenos.','Aquí tens el que demana la llei, pas a pas. Si prefereixes que ho mirem amb tu, escriu-nos.','Here is what the law asks for, step by step. If you would rather look at it together, write to us.']);
  if(path.includes('/tazas'))return simple('lgtbi','pg:tazas',['¡Las tazas! Cada una tiene a su guardián encima: Nubi, Lumi, Bla y Eco.','Les tasses! Cadascuna té el seu guardià a sobre: Nubi, Lumi, Bla i Eco.','The mugs! Each one has its keeper sitting on top: Nubi, Lumi, Bla and Eco.']);
  if(/privacidad|aviso-legal|cookies/.test(path))return simple('administracion','pg:legal',['Letra pequeña, pero importante. Si te queda alguna duda, escríbenos.','Lletra petita, però important. Si et queda cap dubte, escriu-nos.','Small print, but important. If anything is unclear, write to us.']);
  if(path.includes('/404'))return {host:'acoso',steps:[{sec:'main>section:first-of-type, main',who:'acoso',text:()=>t('Vaya, aquí llueve: esta página no existe. Te acompaño de vuelta.','Vaja, aquí plou: aquesta pàgina no existeix. T’acompanyo de tornada.','Oops, it is raining here: this page does not exist. Let me take you back.'),actions:()=>[{label:t('Volver al inicio','Tornar a l’inici','Back to the home page'),href:'#inicio'}]}]};
@@ -6310,6 +6351,7 @@ function contactForm(){
   const data={};ids.filter(id=>val(id)).forEach(id=>{data[lab(id)]=val(id);});
   if(from&&AREAS[from])data[t('Área de interés','Àrea d’interès','Area of interest')]=N(from);
   if(S.visited.length)data[t('Áreas visitadas en la web','Àrees visitades al web','Areas viewed on the website')]=S.visited.map(v=>N(v)).join(', ');
+  if((params.get('origen')||'').startsWith('guia-'))data[t('Llega desde la guía','Arriba des de la guia','Came from the guide')]=params.get('origen').slice(5); // 28-12-2026: para medir qué guía trae solicitudes
   data[t('Idioma','Idioma','Language')]=t('Español','Català','English');
   const subject=t('Solicitud Diversidd','Sol·licitud Diversidd','Diversidd request')+(val('contact-org')?' · '+val('contact-org'):'');
   const st=form.querySelector('[data-contact-status]');
