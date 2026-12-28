@@ -4440,7 +4440,7 @@ main>section,main>.view,main .view,#inicio,#experiencia,#servicios,#areas,#como,
 .dvd-pill.dvd-pill-pack:hover{box-shadow:6px 7px 0 #ffd60a}
 .dvd-pill{display:flex;flex-direction:column;height:100%;padding:14px 14px 16px;border-radius:20px;background:#fff;border:1.5px solid var(--dvd-ink,#191d52);box-shadow:4px 4px 0 var(--pill);transition:transform .2s ease,box-shadow .2s ease}
 .dvd-pill:hover{transform:translateY(-3px);box-shadow:6px 7px 0 var(--pill)}
-#pildoras .dvd-pill:not(.dvd-pill-pack){cursor:pointer} /* 02-12-2026: toda la tarjeta abre la ficha */
+#pildoras .dvd-pill:not(.dvd-pill-pack),.dvd-art-pildoras .dvd-pill{cursor:pointer} /* 02-12-2026: toda la tarjeta abre la ficha */
 .dvd-pill-art{position:relative;aspect-ratio:16/10;border-radius:14px;background:var(--pill);overflow:hidden;margin-bottom:12px}
 .dvd-pill-art .native-actor{position:absolute;left:28%;top:7%;width:44%;height:auto;aspect-ratio:900/798;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
 .dvd-pill-art svg,.dvd-pill-dialog-art svg{width:100%;height:100%;overflow:visible}
@@ -4769,9 +4769,7 @@ html.characters-paused .dvd-nieve span,html.characters-paused .dvd-luz{animation
 .dvd-art-tabla td:last-child{width:32%;font-size:.95rem;color:#4a4b60}
 .dvd-art-fuentes{gap:0}
 .dvd-art-fuentes a{display:block;padding:12px 0;border-bottom:1px solid #16172926;color:var(--dvd-ink);text-decoration:underline;text-underline-offset:3px;line-height:1.45}
-.dvd-art-aviso a{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:22px 26px;background:#fff;border:2px solid var(--dvd-ink);border-radius:18px;box-shadow:5px 5px 0 var(--p-pink);color:var(--dvd-ink);text-decoration:none;transition:transform .18s ease,box-shadow .18s ease}
-.dvd-art-aviso a:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--p-yellow)}
-.dvd-art-aviso strong{flex:1 1 320px;font-size:1.2rem;line-height:1.35}
+.dvd-art-avisos strong{flex:1 1 320px;font-size:1.2rem;line-height:1.35}
 .dvd-art-tag{padding:.3em .8em;border-radius:999px;background:var(--p-yellow);border:2px solid var(--dvd-ink);font-weight:700;font-size:.92rem}
 .dvd-art-ir{font-weight:700;text-decoration:underline;text-underline-offset:4px}
 @media (max-width:760px){
@@ -4784,6 +4782,31 @@ html.characters-paused .dvd-nieve span,html.characters-paused .dvd-luz{animation
  .dvd-art-tabla th,.dvd-art-tabla td{padding:0 0 8px}
  .dvd-art-tabla tbody th{font-size:1.12rem}
 }
+
+/* 28-12-2026: píldoras dentro de las guías, varios avisos juntos e índice /guias/ */
+.dvd-art-pildoras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:760px;margin:26px 0 8px}
+.dvd-art-pildoras.es-una{grid-template-columns:minmax(0,1fr)}
+@media (min-width:761px){
+ .dvd-art-pildoras.es-una .dvd-pill{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr;column-gap:22px;align-items:start}
+ .dvd-art-pildoras.es-una .dvd-pill-art{grid-row:1/-1;margin:0;height:100%;min-height:190px;aspect-ratio:auto}
+ .dvd-art-pildoras.es-una .dvd-pill-art .native-actor{left:18%;top:50%;width:64%;translate:0 -50%}
+ .dvd-art-pildoras.es-una .dvd-pill>*:not(.dvd-pill-art){grid-column:2}
+ .dvd-art-pildoras.es-una .dvd-pill-foot{align-self:end}
+}
+@media (max-width:760px){.dvd-art-pildoras{grid-template-columns:minmax(0,1fr)}}
+.dvd-art-pildoras .dvd-pill-link{align-self:flex-start;justify-self:start}
+.dvd-articulo .dvd-art-sec>p.dvd-art-equipo{margin:22px 0 0}
+.dvd-art-equipo a{font-weight:700;color:var(--dvd-ink);text-decoration:underline;text-underline-offset:4px}
+.dvd-art-avisos{display:grid;gap:20px}
+.dvd-art-avisos a{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:22px 26px;background:#fff;border:2px solid var(--dvd-ink);border-radius:18px;box-shadow:5px 5px 0 var(--p-pink);color:var(--dvd-ink);text-decoration:none;transition:transform .18s ease,box-shadow .18s ease}
+.dvd-art-avisos a:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--p-yellow)}
+.dvd-guias .dvd-art-avisos{margin-top:34px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));max-width:1040px}
+.dvd-guias .dvd-art-avisos a{flex-direction:column;align-items:flex-start}
+.dvd-guias .dvd-art-avisos strong{flex:0 0 auto;font-size:1.4rem;line-height:1.25}
+.dvd-guias .dvd-art-avisos small{font-size:1rem;line-height:1.5;color:#4a4b60}
+.dvd-guias .dvd-art-ir{margin-top:auto}
+.dvd-guias h1{max-width:900px;margin:20px 0 14px;font:800 clamp(40px,4.6vw,70px)/.95 "Barlow Condensed",Impact,sans-serif!important;text-transform:uppercase}
+.dvd-guias .lead{max-width:720px}
 </style><script data-dvd-publicable="">(function(){
 /* Navegación de la versión publicable: direcciones reales por idioma (/, /ca/, /en/) en lugar de la carcasa de la demo */
 var L=document.documentElement.lang||'es';
@@ -5879,6 +5902,14 @@ function pillCatalog(){
  sec.querySelectorAll('.dvd-pill-art').forEach((box,i)=>{const a=artwork(PILLS[i].who);if(a)box.append(a);});
  try{sectionTitles.pildoras=t('Catálogo','Catàleg','Catalogue');}catch(e){}
 }
+/* 28-12-2026: píldoras dentro de las guías (la tarjeta va escrita en la página; aquí se le pone el personaje y el nombre a los botones) */
+function guidePills(){
+ document.querySelectorAll('.dvd-art-pildoras .dvd-pill').forEach(c=>{
+  const box=c.querySelector('[data-pill-art]');if(box&&!box.firstElementChild){const a=artwork(box.dataset.pillArt);if(a)box.append(a);}
+  const n=c.querySelector('h3').textContent.trim();
+  [['[data-pill-buy]',t('Añadir a la cesta','Afegir a la cistella','Add to basket')],['[data-pill-now]',t('Comprar ya','Compra ara','Buy now')],['[data-pill-detail]',t('Ver ficha','Veure la fitxa','Details')]].forEach(([s,l])=>{const b=c.querySelector(s);if(b)b.setAttribute('aria-label',l+': '+n);});
+ });
+}
 /* menú: «Catálogo» después de «Qué es Diversidd», en la portada baja al apartado y en el resto lleva a él */
 const CAT_ICON='data:image/svg+xml;base64,'+btoa('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#191d52" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>');
 function catalogNav(){
@@ -5912,7 +5943,7 @@ function cartUI(){
   const nb=e.target.closest('[data-pill-now]');if(nb){e.preventDefault();e.stopPropagation();const id=nb.dataset.pillNow;const pd=nb.closest('dialog');if(pd&&pd.open)pd.close();if(!cartItems().some(x=>x.id===id))addPill(id,true);else openCart();setTimeout(()=>{const i=document.getElementById('dvd-cart-dni');if(i&&!dniOk(CART_DNI))i.focus();},60);return;} // 10-12-2026: abre la cesta para pedir el DNI
   const d=e.target.closest('[data-pill-detail]');if(d){e.preventDefault();e.stopPropagation();openPill(d.dataset.pillDetail);return;}
   // 02-12-2026: toda la tarjeta abre la ficha (salvo sus botones); con teclado sigue estando «Ver ficha»
-  const card=e.target.closest('#pildoras .dvd-pill:not(.dvd-pill-pack)');
+  const card=e.target.closest('#pildoras .dvd-pill:not(.dvd-pill-pack),.dvd-art-pildoras .dvd-pill');
   if(card&&!e.target.closest('a,button,input,select,textarea')&&!String(getSelection()||'').trim()){const l=card.querySelector('[data-pill-detail]');if(l){e.preventDefault();openPill(l.dataset.pillDetail);return;}}
   if(e.target.closest('[data-pill-all]')){e.preventDefault();e.stopPropagation();const c=cartItems();PILLS.forEach(p=>{if(!c.some(x=>x.id===p.id))c.push({id:p.id,qty:1});});save();renderCart();openCart();return;}
   const m=e.target.closest('[data-cart-minus],[data-cart-plus],[data-cart-del]');
@@ -6070,6 +6101,8 @@ function buildScript(){
  if(path.includes('/diversidd'))return simple('igualdad','pg:diversidd',['Esto es Diversidd: ocho áreas y un equipo que se activa según lo que necesitéis.','Això és Diversidd: vuit àrees i un equip que s’activa segons el que necessiteu.','This is Diversidd: eight areas and a team that steps in according to what you need.']);
  if(path.includes('/como-trabajamos'))return simple('discapacidad','pg:como',['Te enseño el camino completo, paso a paso.','T’ensenyo el camí complet, pas a pas.','Let me show you the whole path, step by step.']);
  if(path.includes('/preguntas-frecuentes'))return simple('comunicacion','pg:faq',['Abre las preguntas que te interesen. Si falta la tuya, nos la haces directamente.','Obre les preguntes que t’interessin. Si hi falta la teva, ens la fas directament.','Open the questions you are interested in. If yours is missing, just ask us.'],[{label:['Preguntar →','Preguntar →','Ask us →'],href:contactLink('tipo=orientacion&origen=orientacion')}]);
+ if(path.includes('/guias/desconexion-digital'))return simple('administracion','pg:guia-desconexion',['Aquí tienes lo que pide la ley sobre la desconexión digital. Y ahora, a predicar con el ejemplo: esto también se puede leer mañana.','Aquí tens el que demana la llei sobre la desconnexió digital. I ara, a predicar amb l’exemple: això també es pot llegir demà.','Here is what the law asks for on digital disconnection. And to practise what we preach: this can also be read tomorrow.']);
+ if(/\/guias\/?$/.test(path))return simple('sesgos','pg:guias',['Guías breves, con la ley en la mano y sin rodeos. ¿Por cuál empiezas?','Guies breus, amb la llei a la mà i sense embuts. Per quina comences?','Short guides, straight from the law and to the point. Which one first?']);
  if(path.includes('/guias/protocolo-acoso'))return simple('acoso','pg:guia-acoso',['Aquí tienes lo que pide la ley, paso a paso. Si prefieres que lo miremos contigo, escríbenos.','Aquí tens el que demana la llei, pas a pas. Si prefereixes que ho mirem amb tu, escriu-nos.','Here is what the law asks for, step by step. If you would rather look at it together, write to us.']);
  if(path.includes('/tazas'))return simple('lgtbi','pg:tazas',['¡Las tazas! Cada una tiene a su guardián encima: Nubi, Lumi, Bla y Eco.','Les tasses! Cadascuna té el seu guardià a sobre: Nubi, Lumi, Bla i Eco.','The mugs! Each one has its keeper sitting on top: Nubi, Lumi, Bla and Eco.']);
  if(/privacidad|aviso-legal|cookies/.test(path))return simple('administracion','pg:legal',['Letra pequeña, pero importante. Si te queda alguna duda, escríbenos.','Lletra petita, però important. Si et queda cap dubte, escriu-nos.','Small print, but important. If anything is unclear, write to us.']);
@@ -6595,7 +6628,7 @@ function serviceFAQ(){
 function init(){
  if(Object.keys(allRigs()).length<8)return;
  document.querySelectorAll('.companion-heading').forEach(b=>{const t=b.querySelector('.chapter-text');if(t)b.before(...t.childNodes);b.remove();});
- copyTweaks();[500,1500].forEach(ms=>setTimeout(copyTweaks,ms));swapLogos();fiestas();menuIcon();[400,1500].forEach(ms=>setTimeout(menuIcon,ms));swapSpiral();[300,1000,2500].forEach(ms=>setTimeout(swapSpiral,ms));languageNames();shareButton();watchBrand();scrollMemory();homeMore();diversiddCast();homeTrailer();[300,900,2000,4000].forEach(ms=>setTimeout(homeTrailer,ms));pillCatalog();catalogNav();menuOrder();[400,1200,3000].forEach(ms=>setTimeout(()=>{catalogNav();menuOrder();},ms));cartUI();setTimeout(cartToForm,700);poster();buildGuide();
+ copyTweaks();[500,1500].forEach(ms=>setTimeout(copyTweaks,ms));swapLogos();fiestas();menuIcon();[400,1500].forEach(ms=>setTimeout(menuIcon,ms));swapSpiral();[300,1000,2500].forEach(ms=>setTimeout(swapSpiral,ms));languageNames();shareButton();watchBrand();scrollMemory();homeMore();diversiddCast();homeTrailer();[300,900,2000,4000].forEach(ms=>setTimeout(homeTrailer,ms));pillCatalog();guidePills();[700,2000].forEach(ms=>setTimeout(guidePills,ms));catalogNav();menuOrder();[400,1200,3000].forEach(ms=>setTimeout(()=>{catalogNav();menuOrder();},ms));cartUI();setTimeout(cartToForm,700);poster();buildGuide();
  const script=buildScript();
  if(script.area){if(!S.visited.includes(script.area))S.visited.push(script.area);S.chosen=script.area;save();renderTrail();}
  S.views++;save();G.root.classList.toggle('is-calm',calm());
